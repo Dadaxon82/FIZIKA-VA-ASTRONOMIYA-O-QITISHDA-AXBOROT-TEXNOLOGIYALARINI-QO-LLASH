@@ -1,7 +1,7 @@
-"""Saytdagi barcha o'zbekcha ovozli matnlarni yig'adi — sahifaning o'z JS mantiqi (yaf-voice.js) bilan.
+"""Saytdagi barcha ovozli matnlarni (UZ/RU/EN) yig'adi — sahifaning o'z JS mantiqi (yaf-voice.js) bilan.
 
 Ishlatish:
-    python tools/tts_extract.py <sayt_papkasi> <chiqish.json> [--exclude papka1,papka2]
+    python tools/tts_extract.py <sayt_papkasi> <chiqish.json> [--lang uz|ru|en] [--exclude papka1,papka2]
 
 <sayt_papkasi> — brauzerga beriladigan tayyor (statik) sayt: HTML fayllar va js/yaf-voice.js joylashgan ildiz.
 Ichki papkalardagi sahifalar ham yig'iladi. yaf-voice.js ulanmagan sahifalar o'tkazib yuboriladi.
@@ -28,6 +28,7 @@ def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("site")
     ap.add_argument("out")
+    ap.add_argument("--lang", default="uz", choices=["uz", "ru", "en"])
     ap.add_argument("--exclude", default="", help="vergul bilan ajratilgan qo'shimcha papkalar")
     a = ap.parse_args()
     root = Path(a.site).resolve()
@@ -56,9 +57,10 @@ def main() -> None:
             ctx.route("**/*", lambda r: r.continue_() if r.request.url.startswith(allow) else r.abort())
             for name in pages:
                 pg = ctx.new_page()
-                pg.goto(f"{base}/{name}", wait_until="load")
+                pg.goto(f"{base}/{name}?lang={a.lang}", wait_until="load")
                 try:
-                    pg.wait_for_function("window.YAF_TTS && document.readyState === 'complete'", timeout=8000)
+                    # RU/EN: tarjima qo'llanguncha (i18n-pending olib tashlanguncha) kutiladi
+                    pg.wait_for_function("window.YAF_TTS && document.readyState === 'complete' && !document.documentElement.classList.contains('i18n-pending')", timeout=8000)
                 except Exception:
                     skipped.append(name)
                     pg.close()

@@ -5,7 +5,7 @@
  *
  * Imkoniyatlar:
  *  - Sahifani o'qish ("Tinglash"): pauza/davom, oldingi/keyingi xatboshi, "Shu yerdan o'qish", Esc — to'xtatish.
- *  - O'zbekcha: oldindan tayyorlangan neyron MP3 (audio/uz/<xesh>.mp3) — barcha qurilmada bir xil ovoz;
+ *  - UZ/RU/EN: oldindan tayyorlangan neyron MP3 (audio/<til>/<xesh>.mp3) — barcha qurilmada bir xil ovoz;
  *    MP3 bo'lmasa — brauzer ovozi (uz → tr zaxira). RU/EN — brauzer ovozi.
  *  - KaTeX formulalari so'z bilan o'qiladi (TeX annotatsiyasidan), darajalar, kasrlar, birliklar, qisqartmalar.
  *  - Virtual laboratoriyaning ovozli avtomatik namoyishi ([data-tour] tugma + <ol class="tour-steps">).
@@ -13,7 +13,7 @@
  *
  * Sozlash (ixtiyoriy, bu skriptdan OLDIN):
  *   window.YAF_VOICE = {
- *     audioBase: 'audio/uz/',          // sayt ildiziga nisbatan (standart: skript joylashgan papkaning yuqorisi + audio/uz/)
+ *     audioBase: 'audio/uz/',          // sayt ildiziga nisbatan (standart: skript joylashgan papkaning yuqorisi + audio/<til>/)
  *     readButton: '.voice-btn[data-read]',
  *     title: '.page-hero h1, main h1',  // o'qish shu sarlavhadan boshlanadi
  *     blocks: 'h2, h3, p, li, tr, .katex-display',
@@ -40,7 +40,7 @@
     if (CFG.audioBase && /^(https?:)?\/\//.test(CFG.audioBase)) return CFG.audioBase;
     const me = document.currentScript?.src || [...document.scripts].map(s => s.src).find(s => /yaf-voice/.test(s)) || location.href;
     const root = new URL(CFG.root || '../', me).href; // js/yaf-voice.js → sayt ildizi
-    return new URL(CFG.audioBase || 'audio/uz/', root).href;
+    return new URL(CFG.audioBase || `audio/${LANG}/`, root).href;
   })();
 
   // Ovoz paneli matnlari tanlangan tilda (o'zbekcha matn kalit sifatida ishlatiladi)
@@ -102,7 +102,7 @@
     return out;
   }
   async function speak(text, sid) {
-    if (LANG === 'uz') { const url = await mp3For(uzSpeech(text)); if (sid !== session) return; if (url && (await playMp3(url, sid)) !== 'err') return 'mp3'; }
+    { const url = await mp3For(speechText(text)); if (sid !== session) return; if (url && (await playMp3(url, sid)) !== 'err') return 'mp3'; }
     if (!synth) { toast(A('Bu brauzer ovozli o‘qishni qo‘llab-quvvatlamaydi. Chrome, Edge yoki Safari’dan foydalaning.')); return; }
     const { v, mode } = await pickVoice(LANG);
     if (!v) { if (!warned) { warned = true; toast(A('NOVOICE'), 11000); } await new Promise(r => setTimeout(r, Math.min(text.length * 60, 12000))); return; }
@@ -284,10 +284,15 @@
   }
   function h32(str) { let h = 0x811c9dc5; for (let i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 0x01000193) >>> 0; } return h.toString(16).padStart(8, '0'); }
   const uzSpeech = t => normUz(AL.toOld(t));
+  // MP3 kaliti shu matndan olinadi (tools/tts_extract.py ham YAF_TTS.items() orqali aynan shuni oladi)
+  const speechText = t => LANG === 'uz' ? uzSpeech(t) : t.replace(/\s+/g, ' ').trim();
+  // RU/EN sahifada hali tarjima qilinmagan (o'zbekcha qolgan) blok boshqa til ovoziga berilmaydi.
+  // shortcut: so'z belgilariga qarab taxminiy aniqlash; tarjimalar 100% bo'lgach keraksiz bo'ladi
+  const untranslated = s => LANG === 'ru' ? !/[А-Яа-яЁё]/.test(s) : /[A-Za-z][‘ʻ][a-z]|\b(ma|ta|sun|E|e)’[a-z]|\b(va|bilan|uchun|yoki|hamda|orqali|ning|haqida|sifatida|ilmiy|savol|rejasi)\b/.test(s);
   const TTS = { base: AUDIO_BASE, set: null, el: null, bi: -1 };
-  const ttsReady = (LANG === 'uz' && window.fetch ? fetch(TTS.base + 'manifest.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : {}).catch(() => ({})) : Promise.resolve({}))
+  const ttsReady = (window.fetch ? fetch(TTS.base + 'manifest.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : {}).catch(() => ({})) : Promise.resolve({}))
     .then(j => { TTS.set = new Set(j.files || []); });
-  async function mp3For(text) { if (LANG !== 'uz') return null; await ttsReady; const k = h32(text); return TTS.set.has(k) ? `${TTS.base}${k}.mp3` : null; }
+  async function mp3For(text) { await ttsReady; const k = h32(text); return TTS.set.has(k) ? `${TTS.base}${k}.mp3` : null; }
   function audioEl() { if (!TTS.el) { TTS.el = new Audio(); TTS.el.preload = 'auto'; } return TTS.el; }
   function prefetch(url) { if (url && window.fetch) fetch(url).catch(() => {}); }
   // url ni ijro etadi; resume=true bo'lsa to'xtagan joyidan davom etadi. 'end' | 'stop' | 'err'
@@ -308,7 +313,7 @@
     h32, normUz, tex2words, unknown: UNKNOWN,
     items() {
       const out = [];
-      const add = t => { const s = uzSpeech(t); if (s.replace(/[^A-Za-z0-9‘’']/g, '').length > 1) out.push({ h: h32(s), t: s }); };
+      const add = t => { const s = speechText(t); if (LANG !== 'uz' && untranslated(s)) return; if (s.replace(/[^\p{L}\p{N}‘’']/gu, '').length > 1) out.push({ h: h32(s), t: s }); };
       if (RD.btn) collectBlocks().forEach(el => add(textOf(el)));
       $$('.tour-steps li').forEach(li => add(textOf(li)));
       add(A('Namoyish tugadi. Endi parametrlarni o‘zingiz o‘zgartirib ko‘ring — natijalar darhol yangilanadi.'));
@@ -389,23 +394,24 @@
   }
   const sleepR = (ms, sid) => new Promise(r => { const t0 = Date.now(); const h = setInterval(() => { if (sid !== session || Date.now() - t0 >= ms) { clearInterval(h); r(); } }, 100); });
   async function readLoop() {
-    if (!synth && LANG !== 'uz') { toast(A('Bu brauzer ovozli o‘qishni qo‘llab-quvvatlamaydi. Chrome, Edge yoki Safari’dan foydalaning.')); return; }
+    await ttsReady;
+    if (!synth && !TTS.set.size) { toast(A('Bu brauzer ovozli o‘qishni qo‘llab-quvvatlamaydi. Chrome, Edge yoki Safari’dan foydalaning.')); return; }
     if (!RD.blocks.length) RD.blocks = collectBlocks();
     if (RD.bi >= RD.blocks.length) { RD.bi = 0; RD.ci = 0; }
     session++; synth?.cancel(); const sid = session;
     RD.state = 'playing'; updateBar();
     const { v, mode } = await pickVoice(LANG);
     await ttsReady;
-    if (!v && !warned && !(LANG === 'uz' && TTS.set.size)) { warned = true; toast(A('NOVOICE'), 11000); }
+    if (!v && !warned && !TTS.set.size) { warned = true; toast(A('NOVOICE'), 11000); }
     while (RD.bi < RD.blocks.length) {
       if (sid !== session) return;
       const el = RD.blocks[RD.bi]; mark(el); updateBar();
       const raw = textOf(el);
-      if (LANG === 'uz') {
-        const url = await mp3For(uzSpeech(raw));
+      {
+        const url = await mp3For(speechText(raw));
         if (sid !== session) return;
         if (url) {
-          const nx = RD.blocks[RD.bi + 1]; if (nx) mp3For(uzSpeech(textOf(nx))).then(prefetch);
+          const nx = RD.blocks[RD.bi + 1]; if (nx) mp3For(speechText(textOf(nx))).then(prefetch);
           const r = await playMp3(url, sid, TTS.bi === RD.bi); TTS.bi = RD.bi;
           if (sid !== session) return;
           if (r !== 'err') { RD.ci = 0; RD.bi++; TTS.bi = -1; continue; }

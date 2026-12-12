@@ -1,7 +1,7 @@
-"""texts.json dagi matnlardan o'zbekcha neyron ovozli MP3 yaratadi (Microsoft Edge onlayn ovozi, kalitsiz).
+"""texts.json dagi matnlardan neyron ovozli MP3 yaratadi (Microsoft Edge onlayn ovozi, kalitsiz).
 
-Ishlatish:  python tools/tts_generate.py audio/uz
-Muhit: TTS_VOICE (standart uz-UZ-SardorNeural), TTS_RATE (masalan "-4%").
+Ishlatish:  python tools/tts_generate.py audio/uz   (audio/ru, audio/en)
+Muhit: TTS_VOICE (standart papka tiliga qarab: uz-UZ-SardorNeural, ru-RU-DmitryNeural, en-US-GuyNeural), TTS_RATE (masalan "-4%").
 Faqat yangi/o'zgargan matnlar yaratiladi; ishlatilmay qolgan MP3 lar o'chiriladi; manifest.json yangilanadi.
 """
 import asyncio
@@ -12,8 +12,8 @@ from pathlib import Path
 
 import edge_tts
 
-VOICE = os.environ.get("TTS_VOICE", "uz-UZ-SardorNeural")
-RATE = os.environ.get("TTS_RATE", "-4%")
+DEFAULT_VOICE = {"uz": "uz-UZ-SardorNeural", "ru": "ru-RU-DmitryNeural", "en": "en-US-GuyNeural"}
+VOICE = RATE = None
 PARALLEL = 4
 
 
@@ -36,7 +36,10 @@ async def one(sem, h, text, path, stats):
 
 
 async def main(d: str) -> None:
+    global VOICE, RATE
     out = Path(d)
+    VOICE = os.environ.get("TTS_VOICE") or DEFAULT_VOICE.get(out.name, DEFAULT_VOICE["uz"])
+    RATE = os.environ.get("TTS_RATE") or ("-4%" if out.name == "uz" else "+0%")
     data = json.loads((out / "texts.json").read_text(encoding="utf-8"))
     texts = data["texts"]
     todo = [(h, t) for h, t in texts.items() if not (out / f"{h}.mp3").exists()]
