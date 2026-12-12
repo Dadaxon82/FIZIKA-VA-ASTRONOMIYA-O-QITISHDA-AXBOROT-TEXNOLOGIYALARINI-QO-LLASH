@@ -10,9 +10,9 @@
   <link rel="stylesheet" href="css/main.css">
   <link rel="stylesheet" href="css/components.css">
   <link rel="stylesheet" href="css/simulators.css">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css">
-  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.js"></script>
-  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/contrib/auto-render.min.js"></script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css" integrity="sha384-GvrOXuhMATgEsSwCs4smul74iXGOixntILdUW9XmUC6+HX0sLNAK3q71HotJqlAn" crossorigin="anonymous">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.js" integrity="sha384-cpW21h6RZv/phavutF+AuVYrr+dA8xD9zs6FwLpaCct6O9ctzYFfFr4dgmgccOTx" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/contrib/auto-render.min.js" integrity="sha384-+VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4+/RRE05" crossorigin="anonymous"></script>
   <script>
     document.addEventListener("DOMContentLoaded", function() {
       if (typeof renderMathInElement !== "undefined") {
@@ -428,7 +428,7 @@ function uzExp(x, d) { if (!isFinite(x)) return '\u221e'; if (x === 0) return '0
             <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px; flex-wrap:wrap; gap:10px;">
               <h4 style="font-size:1.15rem; color:var(--accent-cyan);">🔊 Jonli audio-narratsiya sinov maydoni</h4>
               <div style="display:flex; gap:10px; align-items:center;">
-                <label style="font-size:0.85rem; color:var(--text-secondary);">Mavzu shablonlari:</label>
+                <label for="select-tts-preset" style="font-size:0.85rem; color:var(--text-secondary);">Mavzu shablonlari:</label>
                 <select id="select-tts-preset" style="background:#F3F5F8; color:#1C4E9E; border:1px solid #334155; border-radius:6px; padding:4px 10px; font-size:0.85rem;">
                   <option value="pendulum" data-i18n="home.simulators.subtitle">Matematik mayatnik</option>
                   <option value="lorentz">Lorens kuchi</option>

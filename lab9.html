@@ -10,9 +10,9 @@
   <link rel="stylesheet" href="css/main.css">
   <link rel="stylesheet" href="css/components.css">
   <link rel="stylesheet" href="css/simulators.css">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css">
-  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.js"></script>
-  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/contrib/auto-render.min.js"
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css" integrity="sha384-GvrOXuhMATgEsSwCs4smul74iXGOixntILdUW9XmUC6+HX0sLNAK3q71HotJqlAn" crossorigin="anonymous">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.js" integrity="sha384-cpW21h6RZv/phavutF+AuVYrr+dA8xD9zs6FwLpaCct6O9ctzYFfFr4dgmgccOTx" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/contrib/auto-render.min.js" integrity="sha384-+VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4+/RRE05" crossorigin="anonymous"
           onload="renderMathInElement(document.body, {delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}]});"></script>
   <style>
     .prompt-textarea {
@@ -426,7 +426,7 @@
           </div>
           <p id="diag9-plan-desc" style="color: var(--text-secondary); line-height: 1.6; margin-bottom: 16px; font-size: 0.95rem;"></p>
 
-          <label style="display: block; font-weight: 600; margin-bottom: 6px; font-size: 0.9rem; color:#11182B;">
+          <label for="diag9-personalized-prompt" style="display: block; font-weight: 600; margin-bottom: 6px; font-size: 0.9rem; color:#11182B;">
             📋 Claude va Antigravity Uchun Shaxsiylashtirilgan Prompt:
           </label>
           <textarea id="diag9-personalized-prompt" class="prompt-textarea" readonly style="min-height: 130px;"></textarea>
@@ -548,7 +548,7 @@
           <p style="color: var(--text-secondary); font-size: 0.92rem; line-height: 1.6; margin-bottom: 10px;">
             <strong>Kamchiliklari:</strong> Hech qanday fizik kattaliklar (ip uzunligi, massa, qarshilik kuchi) berilmagan. Natijada AI o‘zboshimchalik bilan qat’iy piksel qo‘shadi, delta-time hisobga olinmaydi.
           </p>
-          <label style="font-size: 0.85rem; font-weight: 600; color:#11182B;">Claude Uchun Sinov Prompti:</label>
+          <label for="prompt-test1" style="font-size: 0.85rem; font-weight: 600; color:#11182B;">Claude Uchun Sinov Prompti:</label>
           <textarea id="prompt-test1" class="prompt-textarea" readonly>Menga brauzerda mayatnik tebranishini ko‘rsatadigan HTML va JavaScript kodi yozib ber.</textarea>
           <button class="btn btn-secondary btn-sm copy-prompt-btn" data-target="prompt-test1" data-i18n="common.copy">📋 Nusxa olish</button>
         </div>
@@ -562,7 +562,7 @@
           <p style="color: var(--text-secondary); font-size: 0.92rem; line-height: 1.6; margin-bottom: 10px;">
             <strong>Kamchiliklari:</strong> Aniq tenglama berilgan, biroq sonli integratsiya usuli (Oddiy Eyler) sababli energiya saqlanmaydi va vaqt o‘tishi bilan amplitudaning sun’iy o‘sishi kuzatiladi.
           </p>
-          <label style="font-size: 0.85rem; font-weight: 600; color:#11182B;">Claude Uchun Sinov Prompti:</label>
+          <label for="prompt-test2" style="font-size: 0.85rem; font-weight: 600; color:#11182B;">Claude Uchun Sinov Prompti:</label>
           <textarea id="prompt-test2" class="prompt-textarea" readonly>HTML5 Canvasda oddiy mayatnik harakatini chizib ber. Ip uzunligi L=1.5m, massa m=2kg, gravitatsiya g=9.8 m/s^2. Tebranish tenglamasi d2(theta)/dt2 = -(g/L)*sin(theta). Eyler usulidan foydalan.</textarea>
           <button class="btn btn-secondary btn-sm copy-prompt-btn" data-target="prompt-test2" data-i18n="common.copy">📋 Nusxa olish</button>
         </div>
@@ -576,7 +576,7 @@
           <p style="color: var(--text-secondary); font-size: 0.92rem; line-height: 1.6; margin-bottom: 10px;">
             <strong>Afzalliklari:</strong> Modelga ekspert roli yuklatilgan va fizik qadamlar (qarshilik kuchi, Simplektik Eyler, kadrlar vaqti) ketma-ket uqtirilgan. Energiya barqarorligi ta’minlanadi.
           </p>
-          <label style="font-size: 0.85rem; font-weight: 600; color:#11182B;">Claude Uchun Sinov Prompti:</label>
+          <label for="prompt-test3" style="font-size: 0.85rem; font-weight: 600; color:#11182B;">Claude Uchun Sinov Prompti:</label>
           <textarea id="prompt-test3" class="prompt-textarea" readonly style="min-height: 130px;">Sen tajribali hisoblash fizikasisan. Kichik burchaklar uchun emas, balki ixtiyoriy burchak ostidagi mayatnikning garmonik va so‘nuvchi tebranishini modellashtir.
 Avvalo quyidagi fizik bosqichlarni mulohaza qil:
 1. Havoning qarshilik kuchi F_q = -b * v ekanligini inobatga ol;
@@ -595,7 +595,7 @@ Avvalo quyidagi fizik bosqichlarni mulohaza qil:
           <p style="color: var(--text-secondary); font-size: 0.92rem; line-height: 1.6; margin-bottom: 10px;">
             <strong>Afzalliklari:</strong> Barcha talablar (fizik model, simplektik integratsiya, fazaviy portret, telemetriya, interaktivlik) strukturaviy XML teglariga ajratilgan. Kod 100% barqaror va ilmiy talablarga to‘la mos keladi.
           </p>
-          <label style="font-size: 0.85rem; font-weight: 600; color:#11182B;">Claude Uchun Sinov Prompti:</label>
+          <label for="prompt-test4" style="font-size: 0.85rem; font-weight: 600; color:#11182B;">Claude Uchun Sinov Prompti:</label>
           <textarea id="prompt-test4" class="prompt-textarea" readonly style="min-height: 160px;"><system_role>Sen hisoblash fizikasi va Canvas grafikasi bo‘yicha katta dasturchi hamda fizika o‘qituvchisisan.</system_role>
 <context>Universitet talabalari uchun nomuvofiq garmonik tebranishlar va fazaviy fazoning vizual laboratoriyasi.</context>
 <physics_model>
@@ -703,7 +703,7 @@ So‘ngra ushbu promptni yanada takomillashtirilgan XML master-shablon ko‘rini
               <h4 style="margin: 0 0 12px 0; color:#11182B; font-size: 1.05rem;">⚙️ Prompt darajasini tanlash</h4>
 
               <div style="margin-bottom: 12px;">
-                <label style="display: block; font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 4px;">Sinalayotgan prompt:</label>
+                <label for="lab9-prompt-level-select" style="display: block; font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 4px;">Sinalayotgan prompt:</label>
                 <select id="lab9-prompt-level-select" data-k="level" style="width: 100%; padding: 8px 10px; background:#F3F5F8; border: 1px solid var(--border-color); color:#11182B; border-radius: var(--radius-sm); font-size: 0.88rem;">
                   <option value="level4" selected>4-daraja: XML master-so‘rov (98/100)</option>
                   <option value="level3">3-daraja: rol + fikrlash zanjiri (88/100)</option>
@@ -780,7 +780,7 @@ So‘ngra ushbu promptni yanada takomillashtirilgan XML master-shablon ko‘rini
 
         <!-- Prompt Preview Textarea -->
         <div style="margin-bottom: 30px;">
-          <label style="display: block; font-weight: 600; margin-bottom: 6px; font-size: 0.9rem; color:#11182B;">
+          <label for="lab9-prompt-preview-text" style="display: block; font-weight: 600; margin-bottom: 6px; font-size: 0.9rem; color:#11182B;">
             📄 Tanlangan darajadagi prompt matni:
           </label>
           <textarea id="lab9-prompt-preview-text" class="prompt-textarea" style="min-height: 110px;" readonly></textarea>
@@ -796,7 +796,7 @@ So‘ngra ushbu promptni yanada takomillashtirilgan XML master-shablon ko‘rini
           <!-- Add Prompt Form -->
           <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 12px;">
             <div>
-              <label style="display: block; font-size: 0.84rem; color: var(--text-secondary); margin-bottom: 4px;">Bo‘lim (soha):</label>
+              <label for="lab9-lib-topic" style="display: block; font-size: 0.84rem; color: var(--text-secondary); margin-bottom: 4px;">Bo‘lim (soha):</label>
               <select id="lab9-lib-topic" style="width: 100%; padding: 8px; background:#F3F5F8; border: 1px solid var(--border-color); color:#11182B; border-radius: var(--radius-sm); font-size: 0.85rem;">
                 <option value="Mexanika">Mexanika</option>
                 <option value="Termodinamika">Termodinamika</option>
@@ -806,7 +806,7 @@ So‘ngra ushbu promptni yanada takomillashtirilgan XML master-shablon ko‘rini
               </select>
             </div>
             <div>
-              <label style="display: block; font-size: 0.84rem; color: var(--text-secondary); margin-bottom: 4px;">Mo‘ljallangan SI modeli:</label>
+              <label for="lab9-lib-model" style="display: block; font-size: 0.84rem; color: var(--text-secondary); margin-bottom: 4px;">Mo‘ljallangan SI modeli:</label>
               <select id="lab9-lib-model" style="width: 100%; padding: 8px; background:#F3F5F8; border: 1px solid var(--border-color); color:#11182B; border-radius: var(--radius-sm); font-size: 0.85rem;">
                 <option value="Claude">Claude</option>
                 <option value="Google Antigravity">Google Antigravity</option>
@@ -816,12 +816,12 @@ So‘ngra ushbu promptni yanada takomillashtirilgan XML master-shablon ko‘rini
           </div>
 
           <div style="margin-bottom: 12px;">
-            <label style="display: block; font-size: 0.84rem; color: var(--text-secondary); margin-bottom: 4px;">Prompt sarlavhasi / maqsadi:</label>
+            <label for="lab9-lib-title" style="display: block; font-size: 0.84rem; color: var(--text-secondary); margin-bottom: 4px;">Prompt sarlavhasi / maqsadi:</label>
             <input type="text" id="lab9-lib-title" placeholder="Masalan: Prujinali mayatnikning fazaviy portreti..." style="width: 100%; padding: 8px 12px; background:#F3F5F8; border: 1px solid var(--border-color); color:#11182B; border-radius: var(--radius-sm); font-size: 0.88rem;">
           </div>
 
           <div style="margin-bottom: 14px;">
-            <label style="display: block; font-size: 0.84rem; color: var(--text-secondary); margin-bottom: 4px;">To‘liq prompt matni (XML yoki CoT formatida):</label>
+            <label for="lab9-lib-content" style="display: block; font-size: 0.84rem; color: var(--text-secondary); margin-bottom: 4px;">To‘liq prompt matni (XML yoki CoT formatida):</label>
             <textarea id="lab9-lib-content" placeholder="<system_role>...</system_role>&#10;<physics_model>...</physics_model>" class="prompt-textarea" style="min-height: 90px;"></textarea>
           </div>
 

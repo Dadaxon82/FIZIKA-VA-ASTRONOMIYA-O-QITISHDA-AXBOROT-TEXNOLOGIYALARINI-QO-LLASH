@@ -10,9 +10,9 @@
   <link rel="stylesheet" href="css/main.css">
   <link rel="stylesheet" href="css/components.css">
   <link rel="stylesheet" href="css/simulators.css">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css">
-  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.js"></script>
-  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/contrib/auto-render.min.js"
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css" integrity="sha384-GvrOXuhMATgEsSwCs4smul74iXGOixntILdUW9XmUC6+HX0sLNAK3q71HotJqlAn" crossorigin="anonymous">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.js" integrity="sha384-cpW21h6RZv/phavutF+AuVYrr+dA8xD9zs6FwLpaCct6O9ctzYFfFr4dgmgccOTx" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/contrib/auto-render.min.js" integrity="sha384-+VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4+/RRE05" crossorigin="anonymous"
           onload="renderMathInElement(document.body, {delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}]});"></script>
 <link rel="icon" type="image/png" href="favicon-32.png">
 <link rel="icon" href="favicon.ico" sizes="any">
@@ -667,7 +667,7 @@ function updateFissionChainReaction(nuclei, neutrons, controlRodDepth, dt) {
           
           <div id="fission-controls-group" class="grid-3" style="gap: 16px;">
             <div>
-              <label style="font-size: 0.85rem; color: var(--text-secondary); display: block; margin-bottom: 6px;">
+              <label for="sl-control-rods" style="font-size: 0.85rem; color: var(--text-secondary); display: block; margin-bottom: 6px;">
                 3D Kadmiy Sterjenlari Chuqurligi: <strong id="val-control-rods" style="color: var(--accent-amber);">20%</strong>
               </label>
               <input type="range" id="sl-control-rods" data-k="rods" min="0" max="1" value="0.2" step="0.05" style="width: 100%;">
@@ -689,7 +689,7 @@ function updateFissionChainReaction(nuclei, neutrons, controlRodDepth, dt) {
 
           <div id="decay-controls-group" class="grid-3" style="gap: 16px; display: none;">
             <div>
-              <label style="font-size: 0.85rem; color: var(--text-secondary); display: block; margin-bottom: 6px;">
+              <label for="sl-decay-halflife" style="font-size: 0.85rem; color: var(--text-secondary); display: block; margin-bottom: 6px;">
                 Yarim Yemirilish Davri ($T_{1/2}$): <strong id="val-decay-halflife" style="color: var(--accent-emerald);">4.5 s</strong>
               </label>
               <input type="range" id="sl-decay-halflife" data-k="half" min="1.5" max="10.0" value="4.5" step="0.5" style="width: 100%;">
@@ -802,7 +802,7 @@ function updateFissionChainReaction(nuclei, neutrons, controlRodDepth, dt) {
 
           <!-- Iframe -->
           <div id="nuclear-sim-container" style="position: relative; width: 100%; height: 680px; min-height: 600px; border-radius: var(--radius-md); overflow: hidden; border: 1px solid rgba(255,255,255,0.12); background: #000;">
-            <iframe id="nuclear-sim-iframe" 
+            <iframe id="nuclear-sim-iframe" title="PhET: Build a Nucleus" 
                     src="https://phet.colorado.edu/sims/html/build-a-nucleus/latest/build-a-nucleus_all.html" 
                     style="width: 100%; height: 100%; border: none; display: block;" 
                     allowfullscreen

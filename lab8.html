@@ -10,9 +10,9 @@
   <link rel="stylesheet" href="css/main.css">
   <link rel="stylesheet" href="css/components.css">
   <link rel="stylesheet" href="css/simulators.css">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css">
-  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.js"></script>
-  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/contrib/auto-render.min.js"
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css" integrity="sha384-GvrOXuhMATgEsSwCs4smul74iXGOixntILdUW9XmUC6+HX0sLNAK3q71HotJqlAn" crossorigin="anonymous">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.js" integrity="sha384-cpW21h6RZv/phavutF+AuVYrr+dA8xD9zs6FwLpaCct6O9ctzYFfFr4dgmgccOTx" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/contrib/auto-render.min.js" integrity="sha384-+VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4+/RRE05" crossorigin="anonymous"
           onload="renderMathInElement(document.body, {delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}]});"></script>
   <style>
     .prompt-textarea {
@@ -426,7 +426,7 @@
           </div>
           <p id="diag8-plan-desc" style="color: var(--text-secondary); line-height: 1.6; margin-bottom: 16px; font-size: 0.95rem;"></p>
 
-          <label style="display: block; font-weight: 600; margin-bottom: 6px; font-size: 0.9rem; color:#11182B;">
+          <label for="diag8-personalized-prompt" style="display: block; font-weight: 600; margin-bottom: 6px; font-size: 0.9rem; color:#11182B;">
             📋 Claude Uchun Shaxsiylashtirilgan Juftlikda Dasturlash Prompti:
           </label>
           <textarea id="diag8-personalized-prompt" class="prompt-textarea" readonly style="min-height: 130px;"></textarea>
@@ -539,7 +539,7 @@
             <strong>Alomati:</strong> Qiya to‘qnashuvda jismlar noto‘g‘ri yo‘nalishda sakraydi (masalan, faqat gorizontal bo‘ylab), impuls vektori saqlanmaydi.<br>
             <strong>Sababi:</strong> Talaba <code>vx1 = vx1 + J</code> deb skalyar qiymat qo‘shadi, holbuki impuls faqat normal vektor $\hat{n}$ bo‘yicha yo‘naltirilishi lozim.
           </p>
-          <label style="font-size: 0.85rem; font-weight: 600; color:#11182B;">Claude Uchun Audit Prompti:</label>
+          <label for="prompt-bug1" style="font-size: 0.85rem; font-weight: 600; color:#11182B;">Claude Uchun Audit Prompti:</label>
           <textarea id="prompt-bug1" class="prompt-textarea" readonly>Men 2D elastik to‘qnashuvlar fizik dvigatelini yozmoqdaman. Quyidagi to‘qnashuv funksiyasida vektor arifmetikasi xatosi bor deb gumon qilyapman:
 // Kod parchasi:
 let J = -(1 + e) * relVel / (1/m1 + 1/m2);
@@ -560,7 +560,7 @@ Iltimos, Navigator sifatida ushbu xatoni ko‘rsating, vektorning normal (n) va 
             <strong>Alomati:</strong> Kam tezlikdagi to‘qnashuvda ikkita shar bir-birining ichidan chiqa olmay, markazda titrab qoladi va sekin aylanadi.<br>
             <strong>Sababi:</strong> Pozitsiya to‘g‘rilanmagan (overlap resolution yo‘q) va $v_n > 0$ sharti tekshirilmagan. Keyingi kadrda ham masofa $d < R_1 + R_2$ bo'lib, dvigatel ularni yana qayta to'qnashdi deb hisoblaydi va uzoqlashayotgan sharlarni bir-biriga qaytarib itaradi.
           </p>
-          <label style="font-size: 0.85rem; font-weight: 600; color:#11182B;">Claude Uchun Audit Prompti:</label>
+          <label for="prompt-bug2" style="font-size: 0.85rem; font-weight: 600; color:#11182B;">Claude Uchun Audit Prompti:</label>
           <textarea id="prompt-bug2" class="prompt-textarea" readonly>Fizika simulyatsiyamda sharlar to‘qnashgandan keyin bir-biridan ajralmay, titrab yopishib qolyapti (Sticky collision bug).
 1. Ushbu xatolik nima sababdan yuzaga kelishini diskret vaqt integratsiyasi (Euler method) nuqtai nazaridan tahlil qiling.
 2. Positional Correction (Penetration Resolution) algoritmini massalar nisbatini (m1, m2) hisobga olgan holda JavaScript kodida qanday tatbiq etishni ko‘rsatib bering.
@@ -578,7 +578,7 @@ Iltimos, Navigator sifatida ushbu xatoni ko‘rsating, vektorning normal (n) va 
             <strong>Alomati:</strong> $e = 1$ bo‘lsa ham, vaqt o‘tishi bilan to‘liq energiya sekin (yoki keskin) ortib boradi, sharlar tobora tezlashadi.<br>
             <strong>Sababi:</strong> To‘qnashuv impulsining o‘zi $e = 1$ da energiyani saqlaydi, shuning uchun manba boshqa joyda: (1) og‘irlik kuchi yoki prujina kuchlari oshkor Eyler usulida hisoblangan (<code>x += v*dt</code> dan keyin <code>v += a*dt</code> — energiya har qadamda ortadi, 4-laboratoriyaga qarang); (2) $J$ formulasida ishora yoki massa xatosi (masalan, $(1+e)$ o‘rniga $2(1+e)$); (3) pozitsiyani to‘g‘rilash siljishi keyin tezlikka aylantirilgan. Yechim — Eyler–Kromer (yarim-oshkor) usuli va har bir qadamdan keyin $E_k$ ni kuzatib borish.
           </p>
-          <label style="font-size: 0.85rem; font-weight: 600; color:#11182B;">Claude Uchun Audit Prompti:</label>
+          <label for="prompt-bug3" style="font-size: 0.85rem; font-weight: 600; color:#11182B;">Claude Uchun Audit Prompti:</label>
           <textarea id="prompt-bug3" class="prompt-textarea" readonly>Simulyatsiyamda e = 1 bo‘lsa ham to‘liq kinetik energiya vaqt o‘tishi bilan ortib bormoqda (energy drift).
 Mening kodim quyida (integrator, kuchlar va to‘qnashuv funksiyasi). Navigator sifatida:
 1. Energiya qayerdan paydo bo‘layotganini aniqlash uchun qaysi kattaliklarni har qadamda chop etishim kerak?
@@ -597,7 +597,7 @@ Mening kodim quyida (integrator, kuchlar va to‘qnashuv funksiyasi). Navigator 
             <strong>Alomati:</strong> Katta tezlikda harakatlanayotgan kichik shar devor yoki boshqa shar bilan to‘qnashmasdan, uning ichidan to‘g‘ridan-to‘g‘ri o‘tib ketadi.<br>
             <strong>Sababi:</strong> Bir kadr oralig‘idagi siljish $\Delta r = v \cdot \Delta t$ to‘siq qalinligidan katta bo‘lgani sababli, oraliq kontakt holati hisoblanmay qoladi. Yechimi — Sub-stepping (kichik ichki qadamlarga bo‘lish, shart: $v \cdot \Delta t_{sub} < R$) yoki uzluksiz to'qnashuv aniqlash (Continuous Collision Detection — to'qnashuv vaqtini analitik topish).
           </p>
-          <label style="font-size: 0.85rem; font-weight: 600; color:#11182B;">Claude Uchun Audit Prompti:</label>
+          <label for="prompt-bug4" style="font-size: 0.85rem; font-weight: 600; color:#11182B;">Claude Uchun Audit Prompti:</label>
           <textarea id="prompt-bug4" class="prompt-textarea" readonly>Yuqori tezlikda sharlar bir-birining yoki devorning ichidan to‘qnashuvsiz o‘tib ketmoqda (Tunneling effect).
 Kadr siklida sub-stepping (har bir kadrni N ta kichik qadam subDt = dt / N ga bo‘lib hisoblash) texnikasini qanday integratsiya qilamiz? Claude, optimal N soni va hisoblash unumdorligi balansini tushuntirib bering.</textarea>
           <button class="btn btn-secondary btn-sm copy-prompt-btn" data-target="prompt-bug4" data-i18n="common.copy">📋 Nusxa olish</button>
@@ -738,7 +738,7 @@ Iltimos, ushbu formulalarni Python muhitida 10 000 ta tasodifiy to‘qnashuv (m1
 
               <!-- Scenario Selector -->
               <div style="margin-bottom: 12px;">
-                <label style="display: block; font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 4px;">Fizik ssenariy:</label>
+                <label for="lab8-scenario-select" style="display: block; font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 4px;">Fizik ssenariy:</label>
                 <select id="lab8-scenario-select" data-k="scenario" style="width: 100%; padding: 8px 10px; background:#F3F5F8; border: 1px solid var(--border-color); color:#11182B; border-radius: var(--radius-sm); font-size: 0.88rem;">
                   <option value="billiard">1. Bilyard to‘qnashuvi (1:1 massalar, markaziy zarba)</option>
                   <option value="heavy_light">2. Og‘ir va yengil shar (10:1 massalar nisbati)</option>

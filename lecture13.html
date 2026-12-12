@@ -10,9 +10,9 @@
   <link rel="stylesheet" href="css/main.css">
   <link rel="stylesheet" href="css/components.css">
   <link rel="stylesheet" href="css/simulators.css">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css">
-  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.js"></script>
-  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/contrib/auto-render.min.js"
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css" integrity="sha384-GvrOXuhMATgEsSwCs4smul74iXGOixntILdUW9XmUC6+HX0sLNAK3q71HotJqlAn" crossorigin="anonymous">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.js" integrity="sha384-cpW21h6RZv/phavutF+AuVYrr+dA8xD9zs6FwLpaCct6O9ctzYFfFr4dgmgccOTx" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/contrib/auto-render.min.js" integrity="sha384-+VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4+/RRE05" crossorigin="anonymous"
           onload="renderMathInElement(document.body, {delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}]});"></script>
 <link rel="icon" type="image/png" href="favicon-32.png">
 <link rel="icon" href="favicon.ico" sizes="any">
@@ -653,19 +653,19 @@ plt.show()</code>
           <!-- Gas Controls Group -->
           <div id="gas-controls-group" class="grid-3" style="gap: 16px;">
             <div>
-              <label style="font-size: 0.85rem; color: var(--text-secondary); display: block; margin-bottom: 6px;">
+              <label for="sl-gas-temp" style="font-size: 0.85rem; color: var(--text-secondary); display: block; margin-bottom: 6px;">
                 Harorat ($T$): <strong id="val-gas-temp" style="color: var(--accent-amber);">300 K</strong>
               </label>
               <input type="range" id="sl-gas-temp" data-k="temp" min="100" max="800" value="300" step="10" style="width: 100%;">
             </div>
             <div>
-              <label style="font-size: 0.85rem; color: var(--text-secondary); display: block; margin-bottom: 6px;">
+              <label for="sl-gas-piston" style="font-size: 0.85rem; color: var(--text-secondary); display: block; margin-bottom: 6px;">
                 Porshen Hajmi ($V$): <strong id="val-gas-piston" style="color: var(--accent-cyan);">85% (2.85 L)</strong>
               </label>
               <input type="range" id="sl-gas-piston" data-k="piston" min="40" max="95" value="85" step="1" style="width: 100%;">
             </div>
             <div>
-              <label style="font-size: 0.85rem; color: var(--text-secondary); display: block; margin-bottom: 6px;">
+              <label for="sl-gas-count" style="font-size: 0.85rem; color: var(--text-secondary); display: block; margin-bottom: 6px;">
                 Molekulalar Soni ($N$): <strong id="val-gas-count" style="color: var(--accent-emerald);">120</strong>
               </label>
               <input type="range" id="sl-gas-count" data-k="count" min="40" max="250" value="120" step="10" style="width: 100%;">
@@ -675,7 +675,7 @@ plt.show()</code>
           <!-- Cycle Controls Group -->
           <div id="cycle-controls-group" class="grid-3" style="gap: 16px; display: none;">
             <div>
-              <label style="font-size: 0.85rem; color: var(--text-secondary); display: block; margin-bottom: 6px;">
+              <label for="sel-cycle-mode" style="font-size: 0.85rem; color: var(--text-secondary); display: block; margin-bottom: 6px;">
                 Termodinamik Rejim:
               </label>
               <select id="sel-cycle-mode" class="form-control" style="width: 100%; padding: 7px 10px; background: #F3F5F8; border: 1px solid var(--border-color); color:#11182B; border-radius: var(--radius-sm);">
@@ -685,7 +685,7 @@ plt.show()</code>
               </select>
             </div>
             <div>
-              <label style="font-size: 0.85rem; color: var(--text-secondary); display: block; margin-bottom: 6px;">
+              <label for="sel-diagram-type" style="font-size: 0.85rem; color: var(--text-secondary); display: block; margin-bottom: 6px;">
                 Diagramma Turi:
               </label>
               <select id="sel-diagram-type" class="form-control" style="width: 100%; padding: 7px 10px; background: #F3F5F8; border: 1px solid var(--border-color); color:#11182B; border-radius: var(--radius-sm);">
@@ -694,7 +694,7 @@ plt.show()</code>
               </select>
             </div>
             <div id="group-isoprocess-type" style="display: none;">
-              <label style="font-size: 0.85rem; color: var(--text-secondary); display: block; margin-bottom: 6px;">
+              <label for="sel-isoprocess-type" style="font-size: 0.85rem; color: var(--text-secondary); display: block; margin-bottom: 6px;">
                 Izoprotsess Turi:
               </label>
               <select id="sel-isoprocess-type" class="form-control" style="width: 100%; padding: 7px 10px; background: #F3F5F8; border: 1px solid var(--border-color); color:#11182B; border-radius: var(--radius-sm);">
@@ -705,13 +705,13 @@ plt.show()</code>
               </select>
             </div>
             <div>
-              <label style="font-size: 0.85rem; color: var(--text-secondary); display: block; margin-bottom: 6px;">
+              <label for="sl-cycle-th" style="font-size: 0.85rem; color: var(--text-secondary); display: block; margin-bottom: 6px;">
                 Issiq Manba ($T_H$): <strong id="val-cycle-th" style="color: var(--accent-rose);">600 K</strong>
               </label>
               <input type="range" id="sl-cycle-th" data-k="th" min="400" max="800" value="600" step="20" style="width: 100%;">
             </div>
             <div>
-              <label style="font-size: 0.85rem; color: var(--text-secondary); display: block; margin-bottom: 6px;">
+              <label for="sl-cycle-tc" style="font-size: 0.85rem; color: var(--text-secondary); display: block; margin-bottom: 6px;">
                 Sovuq Manba ($T_C$): <strong id="val-cycle-tc" style="color: var(--accent-cyan);">300 K</strong>
               </label>
               <input type="range" id="sl-cycle-tc" data-k="tc" min="150" max="400" value="300" step="10" style="width: 100%;">

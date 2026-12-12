@@ -269,3 +269,8 @@ html body {
     display: none !important;
   }
 }
+
+/* Harakatni kamaytirish (WCAG 2.3.3): barcha sahifalarga ulangan yagona umumiy CSS shu fayl bo'lgani uchun shu yerda */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+}

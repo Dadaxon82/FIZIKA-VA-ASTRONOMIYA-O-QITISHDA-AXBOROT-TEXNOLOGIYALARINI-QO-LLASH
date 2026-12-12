@@ -10,9 +10,9 @@
   <link rel="stylesheet" href="css/main.css">
   <link rel="stylesheet" href="css/components.css">
   <link rel="stylesheet" href="css/simulators.css">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css">
-  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.js"></script>
-  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/contrib/auto-render.min.js"
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css" integrity="sha384-GvrOXuhMATgEsSwCs4smul74iXGOixntILdUW9XmUC6+HX0sLNAK3q71HotJqlAn" crossorigin="anonymous">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.js" integrity="sha384-cpW21h6RZv/phavutF+AuVYrr+dA8xD9zs6FwLpaCct6O9ctzYFfFr4dgmgccOTx" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/contrib/auto-render.min.js" integrity="sha384-+VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4+/RRE05" crossorigin="anonymous"
           onload="renderMathInElement(document.body, {delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}]});"></script>
   <style>
     .prompt-textarea {
@@ -780,7 +780,7 @@ Kod to‘liq zamonaviy ES6 sinflarida va toza o‘zbekcha izohlar bilan taqdim e
         <div style="background:#F3F5F8; padding: 18px; border-radius: var(--radius-md); border: 1px solid var(--border-color); margin-bottom: 20px;">
           <div class="grid-3" style="gap: 16px; margin-bottom: 14px;">
             <div>
-              <label style="font-size: 0.88rem; color: var(--text-secondary); display: block; margin-bottom: 6px;">
+              <label for="lab7-mode-select" style="font-size: 0.88rem; color: var(--text-secondary); display: block; margin-bottom: 6px;">
                 Fizik rejimni tanlash:
               </label>
               <select id="lab7-mode-select" data-k="mode" class="btn btn-secondary btn-sm" style="width: 100%;">
@@ -790,7 +790,7 @@ Kod to‘liq zamonaviy ES6 sinflarida va toza o‘zbekcha izohlar bilan taqdim e
             </div>
 
             <div>
-              <label style="font-size: 0.88rem; color: var(--text-secondary); display: block; margin-bottom: 6px;">
+              <label for="lab7-throttle-select" style="font-size: 0.88rem; color: var(--text-secondary); display: block; margin-bottom: 6px;">
                 Kadrlar chastotasini sun’iy cheklash (FPS):
               </label>
               <select id="lab7-throttle-select" data-k="throttle" class="btn btn-secondary btn-sm" style="width: 100%;">
@@ -802,7 +802,7 @@ Kod to‘liq zamonaviy ES6 sinflarida va toza o‘zbekcha izohlar bilan taqdim e
             </div>
 
             <div>
-              <label style="font-size: 0.88rem; color: var(--text-secondary); display: flex; justify-content: space-between; margin-bottom: 6px;">
+              <label for="lab7-speed-slider" style="font-size: 0.88rem; color: var(--text-secondary); display: flex; justify-content: space-between; margin-bottom: 6px;">
                 <span>Harakat tezligi / masshtab:</span>
                 <strong id="lab7-speed-val" style="color: var(--accent-cyan);">1,0×</strong>
               </label>
