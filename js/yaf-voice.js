@@ -18,7 +18,7 @@
  *     title: '.page-hero h1, main h1',  // o'qish shu sarlavhadan boshlanadi
  *     blocks: 'h2, h3, p, li, tr, .katex-display',
  *     skip: '.sim-box,.quiz,.prompt-box,.tour-bar,.tour-cap,.vh,.no-read', // o'qilmaydigan joylar
- *     lang: null,                       // 'uz' | 'ru' | 'en' — berilmasa <html data-tl>, googtrans cookie yoki <html lang> dan
+ *     lang: null,                       // 'uz' | 'ru' | 'en' — berilmasa i18n tanlovi (<html lang>) dan
  *     keep: [], multi: {}, units: {}    // talaffuz lug'atini kengaytirish (pastga qarang)
  *   };
  */
@@ -29,11 +29,10 @@
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const AL = window.YAF_ALIF || { A: s => String(s), toOld: s => String(s), toNew: s => String(s) };
-  const A = AL.A;
+  const A0 = AL.A;
   const LANG = (() => {
     if (CFG.lang) return CFG.lang;
-    const d = document.documentElement.dataset.tl; if (d) return d;
-    const m = document.cookie.match(/googtrans=\/[a-z-]+\/([a-z]{2})/); if (m) return m[1];
+    // eski Google Translate "googtrans" cookie'si endi hisobga olinmaydi: u saytdagi til tanlovini bekor qilib, noto'g'ri tilda o'qitardi
     const l = (document.documentElement.lang || 'uz').slice(0, 2).toLowerCase(); return ['uz', 'ru', 'en'].includes(l) ? l : 'uz';
   })();
   // audio papkasi: skript manzilidan sayt ildizini aniqlaymiz (ichki papkalardagi sahifalar uchun ham to'g'ri)
@@ -44,9 +43,36 @@
     return new URL(CFG.audioBase || 'audio/uz/', root).href;
   })();
 
+  // Ovoz paneli matnlari tanlangan tilda (o'zbekcha matn kalit sifatida ishlatiladi)
+  const UI = {
+    ru: {
+      'Pauza': 'Пауза', 'Davom etish': 'Продолжить', 'Tinglash': 'Слушать', 'To‘xtatish': 'Остановить',
+      'Ovozli o‘qish boshqaruvi': 'Управление озвучиванием', 'Oldingi xatboshi': 'Предыдущий абзац', 'Keyingi xatboshi': 'Следующий абзац',
+      'Pauza / davom etish': 'Пауза / продолжить', 'Istalgan xatboshini bosing — o‘sha joydan o‘qiladi': 'Нажмите на любой абзац, чтобы читать с этого места',
+      'Shu yerdan o‘qish': 'Читать отсюда', 'O‘qish tezligi': 'Скорость чтения',
+      'Bu brauzer ovozli o‘qishni qo‘llab-quvvatlamaydi. Chrome, Edge yoki Safari’dan foydalaning.': 'Этот браузер не поддерживает озвучивание. Используйте Chrome, Edge или Safari.',
+      'NOVOICE': 'На устройстве нет русского голоса. Текст доступен для чтения на странице; установите русский голос в настройках синтеза речи.',
+      'Namoyish tugadi. Endi parametrlarni o‘zingiz o‘zgartirib ko‘ring — natijalar darhol yangilanadi.': 'Демонстрация завершена. Теперь измените параметры сами — результаты обновляются сразу.'
+    },
+    en: {
+      'Pauza': 'Pause', 'Davom etish': 'Resume', 'Tinglash': 'Listen', 'To‘xtatish': 'Stop',
+      'Ovozli o‘qish boshqaruvi': 'Read-aloud controls', 'Oldingi xatboshi': 'Previous paragraph', 'Keyingi xatboshi': 'Next paragraph',
+      'Pauza / davom etish': 'Pause / resume', 'Istalgan xatboshini bosing — o‘sha joydan o‘qiladi': 'Click any paragraph to read from there',
+      'Shu yerdan o‘qish': 'Read from here', 'O‘qish tezligi': 'Reading speed',
+      'Bu brauzer ovozli o‘qishni qo‘llab-quvvatlamaydi. Chrome, Edge yoki Safari’dan foydalaning.': 'This browser does not support read-aloud. Please use Chrome, Edge or Safari.',
+      'NOVOICE': 'No English voice is installed on this device. The text remains available on the page; add an English voice in your speech settings.',
+      'Namoyish tugadi. Endi parametrlarni o‘zingiz o‘zgartirib ko‘ring — natijalar darhol yangilanadi.': 'Demonstration finished. Now change the parameters yourself; the results update instantly.'
+    },
+    uz: { 'NOVOICE': 'Qurilmada o‘zbekcha ovoz topilmadi, matnni sahifada o‘qishingiz mumkin. O‘zbekcha tabiiy ovozlar (Madina, Sardor) Microsoft Edge brauzerida mavjud; telefonda esa matnni ovozga aylantirish sozlamalarini tekshiring.' }
+  };
+  const A = s => (UI[LANG] && UI[LANG][s]) || A0((UI.uz[s]) || s);
+  // O'qish tezligi: 0.75×–2×, qurilmada saqlanadi
+  const RATES = [0.75, 1, 1.25, 1.5, 2];
+  let RATE = (() => { try { const r = parseFloat(localStorage.getItem('yaf_rate')); return RATES.includes(r) ? r : 1; } catch (e) { return 1; } })();
+  function setRate(r) { RATE = r; try { localStorage.setItem('yaf_rate', String(r)); } catch (e) { /* maxfiy rejim */ } if (TTS.el) TTS.el.playbackRate = r; }
+
   /* =================== OVOZ (Web Speech API) =================== */
   const synth = window.speechSynthesis;
-  const BCP = { uz: 'uz-UZ', ru: 'ru-RU', en: 'en-US' };
   let warned = false, session = 0;
 
   function toast(msg, ms = 7000) {
@@ -65,7 +91,7 @@
     const by = p => vs.filter(v => v.lang.toLowerCase().replace('_', '-').startsWith(p)).sort((a, b) => rank(b) - rank(a))[0];
     let v = by(lang);
     if (v) return { v, mode: 'native' };
-    if (lang === 'uz') { v = by('tr'); if (v) return { v, mode: 'tr' }; }
+    // boshqa tildagi ovoz (masalan, o'zbekcha o'rniga turkcha) ataylab ishlatilmaydi — noto'g'ri talaffuzdan ko'ra ochiq xabar yaxshi
     return { v: null, mode: 'none' };
   }
   function chunks(text) {
@@ -79,18 +105,14 @@
     if (LANG === 'uz') { const url = await mp3For(uzSpeech(text)); if (sid !== session) return; if (url && (await playMp3(url, sid)) !== 'err') return 'mp3'; }
     if (!synth) { toast(A('Bu brauzer ovozli o‘qishni qo‘llab-quvvatlamaydi. Chrome, Edge yoki Safari’dan foydalaning.')); return; }
     const { v, mode } = await pickVoice(LANG);
-    if (LANG === 'uz' && mode !== 'native' && !warned) {
-      warned = true;
-      toast(A(mode === 'tr' ? 'Qurilmada o‘zbekcha ovoz topilmadi — vaqtincha turkcha ovoz ishlatilmoqda. O‘zbekcha tabiiy ovozlar (Madina, Sardor) Microsoft Edge brauzerida mavjud.' : 'Qurilmada o‘zbekcha ovoz topilmadi. Microsoft Edge brauzerida o‘zbekcha tabiiy ovozlar (Madina, Sardor) mavjud; telefonda esa matnni ovozga aylantirish sozlamalarini tekshiring.'), 11000);
-    }
-    if (!v && !(synth.getVoices() || []).length) { await new Promise(r => setTimeout(r, Math.min(text.length * 60, 12000))); return; }
+    if (!v) { if (!warned) { warned = true; toast(A('NOVOICE'), 11000); } await new Promise(r => setTimeout(r, Math.min(text.length * 60, 12000))); return; }
     const say = LANG === 'uz' && mode === 'native' ? uzSpeech(text) : text;
     for (const c of chunks(say)) {
       if (sid !== session) return;
       await new Promise(res => {
         const u = new SpeechSynthesisUtterance(c);
-        u.lang = v ? v.lang : (mode === 'tr' ? 'tr-TR' : BCP[LANG]); if (v) u.voice = v;
-        u.rate = LANG === 'uz' ? 0.95 : 1; u.onend = u.onerror = () => res();
+        u.lang = v.lang; u.voice = v;
+        u.rate = (LANG === 'uz' ? 0.95 : 1) * RATE; u.onend = u.onerror = () => res();
         synth.speak(u);
         const guard = setTimeout(res, 30000 + c.length * 120); u.addEventListener('end', () => clearTimeout(guard));
       });
@@ -109,8 +131,21 @@
     ru: { alpha: 'альфа', beta: 'бета', gamma: 'гамма', delta: 'дельта', Delta: 'дельта', varepsilon: 'эпсилон', epsilon: 'эпсилон', eta: 'эта', theta: 'тета', lambda: 'лямбда', mu: 'мю', nu: 'ню', pi: 'пи', rho: 'ро', sigma: 'сигма', tau: 'тау', varphi: 'фи', phi: 'фи', Phi: 'фи', psi: 'пси', omega: 'омега', Gamma: 'гамма', hbar: 'аш с чертой', chi: 'хи', kappa: 'каппа' },
     en: { alpha: 'alpha', beta: 'beta', gamma: 'gamma', delta: 'delta', Delta: 'delta', varepsilon: 'epsilon', epsilon: 'epsilon', eta: 'eta', theta: 'theta', lambda: 'lambda', mu: 'mu', nu: 'nu', pi: 'pi', rho: 'rho', sigma: 'sigma', tau: 'tau', varphi: 'phi', phi: 'phi', Phi: 'phi', psi: 'psi', omega: 'omega', Gamma: 'gamma', hbar: 'h-bar', chi: 'chi', kappa: 'kappa' }
   };
+  // Qo'shimcha matematik buyruqlar: funksiyalar, aksentlar, chegaralangan operatorlar, matritsalar
+  const MATH = {
+    uz: { sin: 'sinus', cos: 'kosinus', tan: 'tangens', tg: 'tangens', cot: 'kotangens', ctg: 'kotangens', arcsin: 'arksinus', arccos: 'arkkosinus', arctan: 'arktangens', neq: 'teng emas', Rightarrow: 'demak', nabla: 'nabla', lim: 'limit', prod: 'ko‘paytma', oint: 'yopiq kontur bo‘yicha integral', iint: 'ikki karrali integral', vec: a => `${a} vektor`, hat: a => `${a} qalpoqli`, dot: a => `${a} nuqtali`, ddot: a => `${a} ikki nuqtali`, bar: a => `${a} chiziqli`, overline: a => `${a} chiziqli`, range: (op, a, b) => `${a ? a + ' dan ' : ''}${b ? b + ' gacha ' : ''}${op}`, matrix: 'matritsa', endMatrix: 'matritsa oxiri' },
+    ru: { sin: 'синус', cos: 'косинус', tan: 'тангенс', tg: 'тангенс', cot: 'котангенс', ctg: 'котангенс', arcsin: 'арксинус', arccos: 'арккосинус', arctan: 'арктангенс', neq: 'не равно', Rightarrow: 'следовательно', nabla: 'набла', lim: 'предел', prod: 'произведение', oint: 'интеграл по замкнутому контуру', iint: 'двойной интеграл', vec: a => `вектор ${a}`, hat: a => `${a} с крышкой`, dot: a => `${a} с точкой`, ddot: a => `${a} с двумя точками`, bar: a => `${a} с чертой`, overline: a => `${a} с чертой`, range: (op, a, b) => `${op}${a ? ' от ' + a : ''}${b ? ' до ' + b : ''}`, matrix: 'матрица', endMatrix: 'конец матрицы' },
+    en: { sin: 'sine', cos: 'cosine', tan: 'tangent', tg: 'tangent', cot: 'cotangent', ctg: 'cotangent', arcsin: 'arcsine', arccos: 'arccosine', arctan: 'arctangent', neq: 'is not equal to', Rightarrow: 'implies', nabla: 'nabla', lim: 'limit', prod: 'product', oint: 'contour integral', iint: 'double integral', vec: a => `vector ${a}`, hat: a => `${a} hat`, dot: a => `${a} dot`, ddot: a => `${a} double dot`, bar: a => `${a} bar`, overline: a => `${a} bar`, range: (op, a, b) => `${op}${a ? ' from ' + a : ''}${b ? ' to ' + b : ''}`, matrix: 'matrix', endMatrix: 'end of matrix' }
+  };
+  const MORE = {
+    uz: { implies: 'demak', iff: 'faqat va faqat', in: 'tegishli', perp: 'perpendikulyar', equiv: 'aynan teng', lesssim: 'taxminan kichik', max: 'maksimum', min: 'minimum', arg: 'argument', det: 'determinant', lg: 'o‘nli logarifm', odot: 'Quyosh', oplus: 'to‘g‘ri yig‘indi', wedge: 'vektor ko‘paytma', cup: 'birlashma', xi: 'ksi', varpi: 'pi' },
+    ru: { implies: 'следовательно', iff: 'тогда и только тогда', in: 'принадлежит', perp: 'перпендикулярно', equiv: 'тождественно равно', lesssim: 'примерно меньше', max: 'максимум', min: 'минимум', arg: 'аргумент', det: 'определитель', lg: 'десятичный логарифм', odot: 'Солнца', oplus: 'прямая сумма', wedge: 'внешнее произведение', cup: 'объединение', xi: 'кси', varpi: 'пи' },
+    en: { implies: 'implies', iff: 'if and only if', in: 'in', perp: 'is perpendicular to', equiv: 'is identical to', lesssim: 'is approximately less than', max: 'max', min: 'min', arg: 'arg', det: 'determinant', lg: 'log base ten', odot: 'solar', oplus: 'direct sum', wedge: 'wedge', cup: 'union', xi: 'xi', varpi: 'pi' }
+  };
+  for (const l of ['uz', 'ru', 'en']) { Object.assign(MATH[l], MORE[l]); MATH[l].ne = MATH[l].neq; MATH[l].Leftrightarrow = MATH[l].iff; }
+  const UNKNOWN = new Set(); // ovozlashtirilmagan TeX buyruqlari (audit uchun: window.YAF_TTS.unknown)
   function tex2words(tex, lang) {
-    const W = DICT[lang] || DICT.uz, G = GREEK[lang] || GREEK.uz;
+    const W = DICT[lang] || DICT.uz, G = GREEK[lang] || GREEK.uz, M = MATH[lang] || MATH.uz;
     let i = 0; const s = tex.replace(/\{,\}/g, ',').replace(/\^\*/g, '');
     const group = () => {
       while (s[i] === ' ') i++;
@@ -127,7 +162,9 @@
         const name = s.slice(i + 1, j); i = j;
         if (/^(d|t)?frac$/.test(name)) { const a = tex2words(group(), lang), b = tex2words(group(), lang); out.push(`${a}, ${W.over} ${b},`); }
         else if (name === 'sqrt') out.push(`${W.sqrt} ${tex2words(group(), lang)},`);
-        else if (/^(text|mathrm|mathbf|operatorname|textbf)$/.test(name)) out.push(group());
+        else if (/^(text|mathrm|mathbf|operatorname|textbf|textit|mathit)$/.test(name)) out.push(group());
+        else if (/^(mathcal|mathbb|boldsymbol|mathrel|mathop|mathsf|bm)$/.test(name)) out.push(tex2words(group(), lang));
+        else if (/^(langle|rangle|lvert|rvert|lVert|rVert|vert|Vert|ldots|,|;|!)$/.test(name)) out.push(' ');
         else if (/^(left|right|big|Big|bigg|Bigg)$/.test(name)) { if (s[i] === '\\') group(); else i++; }
         else if (/^(quad|qquad|displaystyle|limits|nolimits)$/.test(name)) { /* bo'shliq */ }
         else if (name === 'cdot' || name === 'times') out.push(W.times);
@@ -138,9 +175,24 @@
         else if (name === 'll') out.push(W.lt);
         else if (name === 'gg') out.push(W.gt);
         else if (name === 'sim') out.push(W.approx);
+        else if (/^(int|sum|prod|oint|iint)$/.test(name)) {
+          let lo = '', hi = '';
+          for (let k = 0; k < 2; k++) { while (s[i] === ' ') i++; if (s[i] === '_') { i++; lo = tex2words(group(), lang); } else if (s[i] === '^') { i++; hi = tex2words(group(), lang); } }
+          out.push(M.range(W[name] || M[name], lo, hi));
+        }
+        else if (name === 'lim') { while (s[i] === ' ') i++; if (s[i] === '_') { i++; out.push(`${M.lim} ${tex2words(group(), lang)}`); } else out.push(M.lim); }
+        else if (name === 'begin') {
+          const env = group(), close = s.indexOf(`\\end{${env}}`, i);
+          const body = s.slice(i, close < 0 ? s.length : close); i = close < 0 ? s.length : close + env.length + 6;
+          const rows = body.split(/\\\\/).map(r => r.split('&').map(c => tex2words(c, lang)).join(', ')).filter(r => r.trim());
+          out.push(/matrix/.test(env) ? `${M.matrix}: ${rows.join('; ')}; ${M.endMatrix}` : rows.join('; ') + ';');
+        }
+        else if (typeof M[name] === 'function') out.push(M[name](tex2words(group(), lang)));
+        else if (M[name]) out.push(M[name]);
         else if (W[name]) out.push(W[name]);
         else if (G[name]) out.push(G[name]);
-        else out.push(name);
+        else if (name === 'rightarrow') out.push(W.to);
+        else { UNKNOWN.add(name); out.push(name); }
         continue;
       }
       if (c === '^') {
@@ -159,7 +211,7 @@
       else out.push(c);
       i++;
     }
-    return out.join(' ').replace(/\s+([,.])/g, '$1').replace(/\s{2,}/g, ' ').replace(/(\d) , (\d)/g, '$1,$2').trim();
+    return out.join(' ').replace(/,(\s*,)+/g, ',').replace(/\s+([,.])/g, '$1').replace(/\s{2,}/g, ' ').replace(/(\d) , (\d)/g, '$1,$2').trim();
   }
   function textOf(el) {
     let t = '';
@@ -244,6 +296,7 @@
     return new Promise(res => {
       let fin = false; const done = r => { if (fin) return; fin = true; clearInterval(h); a.onended = a.onerror = null; res(r); };
       if (!resume || !a.src.endsWith(url)) { a.src = url; a.currentTime = 0; }
+      a.playbackRate = RATE; a.preservesPitch = true;
       a.onended = () => done('end'); a.onerror = () => done('err');
       const h = setInterval(() => { if (sid !== session) { a.pause(); done('stop'); } }, 100);
       const p = a.play(); if (p && p.catch) p.catch(() => done('err'));
@@ -252,7 +305,7 @@
   function audioStop() { if (TTS.el) { TTS.el.pause(); } TTS.bi = -1; }
   // Ovoz matnlarini yig'ish (GitHub Actions dagi generator uchun)
   window.YAF_TTS = {
-    h32, normUz,
+    h32, normUz, tex2words, unknown: UNKNOWN,
     items() {
       const out = [];
       const add = t => { const s = uzSpeech(t); if (s.replace(/[^A-Za-z0-9‘’']/g, '').length > 1) out.push({ h: h32(s), t: s }); };
@@ -297,6 +350,7 @@
       + `<button type="button" data-p="toggle" class="main" title="${A('Pauza / davom etish')}" aria-label="${A('Pauza / davom etish')}">${ICON.pause}</button>`
       + `<button type="button" data-p="next" title="${A('Keyingi xatboshi')}" aria-label="${A('Keyingi xatboshi')}">${ICON.next}</button>`
       + `<button type="button" data-p="stop" title="${A('To‘xtatish')}" aria-label="${A('To‘xtatish')}">${ICON.stop}</button>`
+      + `<select class="rate notranslate" aria-label="${A('O‘qish tezligi')}" title="${A('O‘qish tezligi')}">${RATES.map(r => `<option value="${r}"${r === RATE ? ' selected' : ''}>${r}×</option>`).join('')}</select>`
       + `<span class="info"><b class="pos notranslate"></b><span class="hint">${A('Istalgan xatboshini bosing — o‘sha joydan o‘qiladi')}</span></span>`;
     bar.addEventListener('click', e => {
       const k = e.target.closest('[data-p]')?.dataset.p; if (!k) return;
@@ -304,6 +358,11 @@
       else if (k === 'prev') readerJump(RD.bi - 1);
       else if (k === 'next') readerJump(RD.bi + 1);
       else if (k === 'stop') readerStop();
+    });
+    $('.rate', bar).addEventListener('change', e => {
+      setRate(+e.target.value);
+      // Web Speech'da tezlik faqat yangi gapdan qo'llanadi: joriy xatboshini yangi tezlikda qayta boshlaymiz
+      if (RD.state === 'playing' && !(TTS.el && !TTS.el.paused)) { RD.ci = 0; readLoop(); }
     });
     document.body.appendChild(bar); RD.bar = bar; return bar;
   }
@@ -314,15 +373,15 @@
     document.body.classList.toggle('has-player', RD.state !== 'idle');
     heroLabel();
   }
-  function mark(el) { $$('.reading').forEach(e => e.classList.remove('reading')); if (el) { el.classList.add('reading'); el.scrollIntoView({ behavior: 'smooth', block: 'center' }); } }
+  function mark(el) { $$('.reading').forEach(e => e.classList.remove('reading')); if (el) { el.classList.add('reading'); el.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'center' }); } }
   async function sayChunk(text, v, mode, sid) {
     if (sid !== session) return;
     if (!synth) { await sleepR(Math.min(text.length * 60, 12000), sid); return; }
-    if (!v && !(synth.getVoices() || []).length) { await sleepR(Math.min(text.length * 60, 12000), sid); return; }
+    if (!v) { await sleepR(Math.min(text.length * 60, 12000), sid); return; }
     await new Promise(res => {
       const u = new SpeechSynthesisUtterance(text);
-      u.lang = v ? v.lang : (mode === 'tr' ? 'tr-TR' : BCP[LANG]); if (v) u.voice = v;
-      u.rate = LANG === 'uz' ? 0.95 : 1;
+      u.lang = v.lang; u.voice = v;
+      u.rate = (LANG === 'uz' ? 0.95 : 1) * RATE;
       const guard = setTimeout(res, 30000 + text.length * 120);
       u.onend = u.onerror = () => { clearTimeout(guard); res(); };
       synth.speak(u);
@@ -337,10 +396,7 @@
     RD.state = 'playing'; updateBar();
     const { v, mode } = await pickVoice(LANG);
     await ttsReady;
-    if (LANG === 'uz' && mode !== 'native' && !warned && !TTS.set.size) {
-      warned = true;
-      toast(A(mode === 'tr' ? 'Qurilmada o‘zbekcha ovoz topilmadi — vaqtincha turkcha ovoz ishlatilmoqda. O‘zbekcha tabiiy ovozlar (Madina, Sardor) Microsoft Edge brauzerida mavjud.' : 'Qurilmada o‘zbekcha ovoz topilmadi. Microsoft Edge brauzerida o‘zbekcha tabiiy ovozlar (Madina, Sardor) mavjud.'), 11000);
-    }
+    if (!v && !warned && !(LANG === 'uz' && TTS.set.size)) { warned = true; toast(A('NOVOICE'), 11000); }
     while (RD.bi < RD.blocks.length) {
       if (sid !== session) return;
       const el = RD.blocks[RD.bi]; mark(el); updateBar();
@@ -450,6 +506,8 @@
     });
   });
   window.addEventListener('pagehide', () => { synth?.cancel(); TTS.el?.pause(); });
+  // Til almashtirilganda avvalgi tildagi nutq davom etmasin
+  document.addEventListener('i18n:change', e => { if (e.detail && e.detail.lang !== LANG) stopAll(); });
   if (synth) getVoices();
   window.YAF_VOICE_API = { stopAll, speak: t => { stopAll(); return speak(t, session); }, lang: LANG, audioBase: AUDIO_BASE };
 })();
