@@ -1,4 +1,4 @@
-# ILIMZIYO 2.0 — Ochiq elektron darslik
+# ILIMZIYO 3.0 — Ochiq elektron darslik
 
 [![DOI](https://zenodo.org/badge/1376269311.svg)](https://zenodo.org/badge/latestdoi/1376269311)
 
