@@ -268,6 +268,30 @@ function uzExp(x, d) { if (!isFinite(x)) return '\u221e'; if (x === 0) return '0
           <span style="font-size: 0.85rem; color: var(--text-secondary);">Tayyor simulyatsiyani dekonstruksiya qilib yangi model yaratish.</span>
         </div>
       </div>
+          <div class="ped-support" id="pedagogik-tayanch">
+        <h3>🎓 Pedagogik tayanch</h3>
+        <div class="ped-grid">
+          <div class="ped-card">
+            <h4>🎯 Muammoli vaziyat</h4>
+            <p>Prujinaga osilgan yuk tebranmoqda. Uning harakatini kompyuterda takrorlash uchun avval nimani bilishimiz kerak: yukning rangini, materialini yoki faqat massasi va prujina bikrligini?</p>
+          </div>
+          <div class="ped-card">
+            <h4>🧩 Zarur boshlang‘ich bilimlar</h4>
+            <ul><li>Nyutonning ikkinchi qonuni: $F = ma$.</li><li>Guk qonuni: $F = -kx$.</li><li><a href="lecture1.html">1-ma’ruza</a>: simulyatsion animatsiya tushunchasi.</li></ul>
+          </div>
+          <div class="ped-card">
+            <h4>⚠️ Tipik noto‘g‘ri tushunchalar</h4>
+            <ul><li><strong>Noto‘g‘ri:</strong> Model qancha ko‘p tafsilotni o‘z ichiga olsa, shuncha yaxshi.<br><strong>To‘g‘ri:</strong> Yaxshi model maqsad uchun muhim omillarni saqlab, qolganlarini ongli ravishda soddalashtiradi (idealizatsiya).</li><li><strong>Noto‘g‘ri:</strong> Model bir marta tuzilgach, uni tekshirish shart emas.<br><strong>To‘g‘ri:</strong> Modellashtirish sikli verifikatsiya (kod to‘g‘riligi) va validatsiya (tajriba bilan solishtirish) bilan yakunlanadi.</li></ul>
+          </div>
+          <div class="ped-card">
+            <h4>✍️ Ishlangan misol</h4>
+            <p><strong>Masala.</strong> Massasi $m = 0{,}5$ kg bo‘lgan yuk bikrligi $k = 200$ N/m prujinaga osilgan. Ishqalanishni hisobga olmasdan tebranish davrini toping.</p>
+            <ol><li>Model tenglamasi: $m\ddot{x} = -kx$, ya’ni garmonik ossillyator.</li><li>Xos chastota: $\omega_0 = \sqrt{k/m} = \sqrt{200/0{,}5} = 20$ rad/s.</li><li>Davr: $T = 2\pi/\omega_0 \approx 0{,}314$ s.</li></ol>
+            <p><strong>Javob.</strong> $T \approx 0{,}31$ s (chastota $\approx 3{,}2$ Hz). Simulyatsiyadagi davr shu qiymatga mos kelishi kerak.</p>
+          </div>
+        </div>
+      </div>
+    
     </section>
 
     <!-- Methodology Pipeline Flowchart -->

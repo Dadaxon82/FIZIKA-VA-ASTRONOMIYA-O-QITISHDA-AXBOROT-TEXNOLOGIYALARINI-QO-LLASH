@@ -89,32 +89,42 @@
     bgCache.set(el, res);
     return res;
   }
+  /* Asl style saqlanadi (data-a11y-s / data-a11y-n): js/i18n-content.js
+     tarjima kalitini shu asl qiymatdan hisoblaydi. */
+  function restore(el) {
+    if (el.style.getPropertyPriority('color') === 'important') {
+      if (el.hasAttribute('data-a11y-n')) el.removeAttribute('style');
+      else el.setAttribute('style', el.getAttribute('data-a11y-s'));
+    }
+    el.removeAttribute('data-a11y-c'); el.removeAttribute('data-a11y-s'); el.removeAttribute('data-a11y-n');
+  }
   function fixEl(el) {
-    if (el.hasAttribute('data-a11y-c') && el.style.getPropertyPriority('color') !== 'important') el.removeAttribute('data-a11y-c'); // sahifa skripti rangni o'zi almashtirdi
+    if (el.hasAttribute('data-a11y-c') && el.style.getPropertyPriority('color') !== 'important') { // sahifa skripti rangni o'zi almashtirdi
+      el.removeAttribute('data-a11y-c'); el.removeAttribute('data-a11y-s'); el.removeAttribute('data-a11y-n');
+    }
     if (el.hasAttribute('data-a11y-c') || el.closest('svg')) return;
     var hasText = false;
     for (var c = el.firstChild; c; c = c.nextSibling) if (c.nodeType === 3 && c.nodeValue.trim()) { hasText = true; break; }
     if (!hasText) return;
-    var cs = getComputedStyle(el), anim = /[1-9]/.test(cs.transitionDuration), tr = el.style.transition;
+    var cs = getComputedStyle(el), anim = /[1-9]/.test(cs.transitionDuration), tr = el.style.transition, had = el.hasAttribute('style');
     if (anim) el.style.transition = 'none'; // o'tish animatsiyasi o'rtasidagi rang emas, yakuniy rang o'lchanadi
     var bg = bgOf(el), fg = rgba(cs.color);
-    if (anim) el.style.transition = tr;
+    if (anim) { el.style.transition = tr; if (!had && !el.getAttribute('style')) el.removeAttribute('style'); }
     if (!bg || !fg || fg[3] === 0) return;
     if (fg[3] < 1) fg = mix(bg, fg, fg[3]);
     var size = parseFloat(cs.fontSize), bold = parseInt(cs.fontWeight, 10) >= 700;
     var need = size >= 24 || (bold && size >= 18.66) ? 3 : 4.5;
     if (ratio(fg, bg) >= need) return;
     var out = adjust(fg, bg, need);
-    el.setAttribute('data-a11y-c', el.style.color);
+    var orig = el.getAttribute('style');
+    if (!orig) el.setAttribute('data-a11y-n', ''); else el.setAttribute('data-a11y-s', orig);
+    el.setAttribute('data-a11y-c', '');
     el.style.setProperty('color', 'rgb(' + out.join(',') + ')', 'important');
   }
   var SKIP = 'script,style,canvas,noscript';
   function fixContrast() {
     bgCache = new Map();
-    document.querySelectorAll('[data-a11y-c]').forEach(function (el) {
-      el.style.color = el.getAttribute('data-a11y-c');
-      el.removeAttribute('data-a11y-c');
-    });
+    document.querySelectorAll('[data-a11y-c]').forEach(restore);
     document.querySelectorAll('body *').forEach(function (el) { if (!el.matches(SKIP)) fixEl(el); });
     mo && mo.takeRecords();
   }

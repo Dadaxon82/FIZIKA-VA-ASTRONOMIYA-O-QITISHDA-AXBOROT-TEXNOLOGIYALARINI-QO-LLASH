@@ -1444,5 +1444,101 @@
   "s": "Qiya, ya’ni ikki o‘lchamli to‘qnashuv ssenariysiga o‘tamiz. Endi tezlik normal va tangensial tashkil etuvchilarga ajraladi.",
   "ru": "Переходим к сценарию косого, то есть двумерного, столкновения. Теперь скорость раскладывается на нормальную и касательную составляющие.",
   "en": "We move to an oblique, that is two-dimensional, collision scenario. Now the velocity splits into normal and tangential components."
+ },
+ {
+  "k": "8a648ae5",
+  "s": "🎓 Pedagogik tayanch",
+  "ru": "🎓 Педагогическая опора",
+  "en": "🎓 Teaching support"
+ },
+ {
+  "k": "493aa1ed",
+  "s": "🎯 Muammoli vaziyat",
+  "ru": "🎯 Проблемная ситуация",
+  "en": "🎯 Problem situation"
+ },
+ {
+  "k": "5a8814de",
+  "s": "Bilyard o‘yinida bir shar ikkinchisiga urilib, o‘zi to‘xtab qoladi, ikkinchisi esa xuddi shu tezlikda ketadi. Kod buni qanday hisoblaydi va qachon bunday bo‘lmaydi?",
+  "ru": "В бильярде один шар ударяет другой и сам останавливается, а второй уходит с той же скоростью. Как код это рассчитывает и когда так не происходит?",
+  "en": "In billiards one ball hits another and stops, while the second leaves with the same speed. How does code compute this, and when does it not happen?"
+ },
+ {
+  "k": "5c07d14a",
+  "s": "🧩 Zarur boshlang‘ich bilimlar",
+  "ru": "🧩 Необходимые предварительные знания",
+  "en": "🧩 Prerequisites"
+ },
+ {
+  "k": "d53fdc93",
+  "s": "Impuls: $\\vec{p} = m\\vec{v}$ va uning saqlanish qonuni.",
+  "ru": "Импульс: $\\vec{p} = m\\vec{v}$ и закон его сохранения.",
+  "en": "Momentum: $\\vec{p} = m\\vec{v}$ and its conservation law."
+ },
+ {
+  "k": "97f3f206",
+  "s": "Kinetik energiya: $E_k = mv^2/2$.",
+  "ru": "Кинетическая энергия: $E_k = mv^2/2$.",
+  "en": "Kinetic energy: $E_k = mv^2/2$."
+ },
+ {
+  "k": "7a964545",
+  "s": "⚠️ Tipik noto‘g‘ri tushunchalar",
+  "ru": "⚠️ Типичные заблуждения",
+  "en": "⚠️ Common misconceptions"
+ },
+ {
+  "k": "b67b41ec",
+  "s": "<strong>Noto‘g‘ri:</strong> To‘qnashuvda har doim kinetik energiya saqlanadi.<br><strong>To‘g‘ri:</strong> Impuls doim saqlanadi, kinetik energiya esa faqat elastik to‘qnashuvda ($e = 1$).",
+  "ru": "<strong>Неверно:</strong> При столкновении кинетическая энергия всегда сохраняется.<br><strong>Верно:</strong> Импульс сохраняется всегда, а кинетическая энергия — только при упругом ударе ($e = 1$).",
+  "en": "<strong>Wrong:</strong> Kinetic energy is always conserved in a collision.<br><strong>Right:</strong> Momentum is always conserved; kinetic energy only in an elastic collision ($e = 1$)."
+ },
+ {
+  "k": "a14f505e",
+  "s": "<strong>Noto‘g‘ri:</strong> Tezlik — bu son, vektor emas.<br><strong>To‘g‘ri:</strong> 2D to‘qnashuvda tezlikning normal va urinma tashkil etuvchilari alohida o‘zgaradi; tezlik vektor.",
+  "ru": "<strong>Неверно:</strong> Скорость — это число, а не вектор.<br><strong>Верно:</strong> В двумерном ударе нормальная и касательная составляющие скорости меняются по-разному; скорость — вектор.",
+  "en": "<strong>Wrong:</strong> Velocity is a number, not a vector.<br><strong>Right:</strong> In a 2D collision the normal and tangential components change differently; velocity is a vector."
+ },
+ {
+  "k": "76600ec2",
+  "s": "✍️ Ishlangan misol",
+  "ru": "✍️ Разобранный пример",
+  "en": "✍️ Worked example"
+ },
+ {
+  "k": "d7f08a1a",
+  "s": "<strong>Masala.</strong> $m_1 = 2$ kg shar $v_1 = 3$ m/s tezlikda tinch turgan $m_2 = 1$ kg sharga markaziy elastik uriladi. To‘qnashuvdan keyingi tezliklarni toping.",
+  "ru": "<strong>Задача.</strong> Шар $m_1 = 2$ кг со скоростью $v_1 = 3$ м/с центрально и упруго ударяет покоящийся шар $m_2 = 1$ кг. Найдите скорости после удара.",
+  "en": "<strong>Problem.</strong> A $m_1 = 2$ kg ball moving at $v_1 = 3$ m/s makes a head-on elastic collision with a $m_2 = 1$ kg ball at rest. Find the velocities after the collision."
+ },
+ {
+  "k": "88a13ad0",
+  "s": "Tekshiruv: impuls $6 = 2 + 4$ kg·m/s, energiya $9 = 1 + 8$ J.",
+  "ru": "Проверка: импульс $6 = 2 + 4$ кг·м/с, энергия $9 = 1 + 8$ Дж.",
+  "en": "Check: momentum $6 = 2 + 4$ kg·m/s, energy $9 = 1 + 8$ J."
+ },
+ {
+  "k": "5346aa34",
+  "s": "<strong>Javob.</strong> $v_1' = 1$ m/s, $v_2' = 4$ m/s. Shar to‘xtab qolishi uchun massalar teng bo‘lishi kerak.",
+  "ru": "<strong>Ответ.</strong> $v_1' = 1$ м/с, $v_2' = 4$ м/с. Чтобы шар остановился, массы должны быть равны.",
+  "en": "<strong>Answer.</strong> $v_1' = 1$ m/s, $v_2' = 4$ m/s. For the first ball to stop, the masses must be equal."
+ },
+ {
+  "k": "4d225305",
+  "s": "<a href=\"lecture7.html\">7-ma’ruza</a>: Canvas animatsiya sikli.",
+  "ru": "<a href=\"lecture7.html\">Лекция 7</a>: цикл анимации Canvas.",
+  "en": "<a href=\"lecture7.html\">Lecture 7</a>: the Canvas animation loop."
+ },
+ {
+  "k": "40ac4ff2",
+  "s": "Birinchi shar: $v_1' = \\dfrac{m_1 - m_2}{m_1 + m_2} v_1 = \\dfrac{1}{3} \\cdot 3 = 1$ m/s.",
+  "ru": "Первый шар: $v_1' = \\dfrac{m_1 - m_2}{m_1 + m_2} v_1 = \\dfrac{1}{3} \\cdot 3 = 1$ м/с.",
+  "en": "First ball: $v_1' = \\dfrac{m_1 - m_2}{m_1 + m_2} v_1 = \\dfrac{1}{3} \\cdot 3 = 1$ m/s."
+ },
+ {
+  "k": "bd520b20",
+  "s": "Ikkinchi shar: $v_2' = \\dfrac{2 m_1}{m_1 + m_2} v_1 = \\dfrac{4}{3} \\cdot 3 = 4$ m/s.",
+  "ru": "Второй шар: $v_2' = \\dfrac{2 m_1}{m_1 + m_2} v_1 = \\dfrac{4}{3} \\cdot 3 = 4$ м/с.",
+  "en": "Second ball: $v_2' = \\dfrac{2 m_1}{m_1 + m_2} v_1 = \\dfrac{4}{3} \\cdot 3 = 4$ m/s."
  }
 ]

@@ -90,6 +90,22 @@
     return display ? '$$' + tex + '$$' : '$' + tex + '$';
   }
 
+  /* js/a11y.js kontrastni tuzatish uchun inline rangni o'zgartiradi; kalit
+     (xesh) o'zgarmasligi uchun asl style olinadi, data-a11y-* e'tiborsiz. */
+  function attrList(n) {
+    var out = [];
+    for (var i = 0; i < n.attributes.length; i++) {
+      var name = n.attributes[i].name, v = n.attributes[i].value;
+      if (name.slice(0, 9) === 'data-a11y' || (name === 'style' && !v)) continue;
+      if (name === 'style' && (n.hasAttribute('data-a11y-s') || n.hasAttribute('data-a11y-n'))) {
+        if (n.hasAttribute('data-a11y-n')) continue;
+        v = n.getAttribute('data-a11y-s');
+      }
+      out.push([name, v]);
+    }
+    return out;
+  }
+
   function serialize(el) {
     var out = '';
     for (var n = el.firstChild; n; n = n.nextSibling) {
@@ -98,9 +114,8 @@
         if (isMath(n)) { out += esc(mathSource(n)); continue; }
         var tag = n.tagName.toLowerCase();
         out += '<' + tag;
-        for (var i = 0; i < n.attributes.length; i++) {
-          out += ' ' + n.attributes[i].name + '="' + escAttr(n.attributes[i].value) + '"';
-        }
+        var at = attrList(n);
+        for (var i = 0; i < at.length; i++) out += ' ' + at[i][0] + '="' + escAttr(at[i][1]) + '"';
         out += '>';
         if (!VOID[n.tagName]) out += serialize(n) + '</' + tag + '>';
       }
@@ -198,7 +213,8 @@
 
   function signature(el) {
     var s = el.tagName;
-    for (var i = 0; i < el.attributes.length; i++) s += ' ' + el.attributes[i].name + '=' + el.attributes[i].value;
+    var at = attrList(el);
+    for (var i = 0; i < at.length; i++) s += ' ' + at[i][0] + '=' + at[i][1];
     return s;
   }
 

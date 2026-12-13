@@ -1228,5 +1228,89 @@
   "s": "Endi xuddi shu katta qadamda Runge–Kutta 4 (RK4) usuliga o‘tamiz. Xatolik darhol necha barobar kichrayadi — RK4 to‘rtinchi tartibli aniqlikka ega.",
   "ru": "Теперь при том же большом шаге переходим к методу Рунге–Кутты 4-го порядка (RK4). Ошибка сразу уменьшается в разы — RK4 обладает точностью четвёртого порядка.",
   "en": "Now, with the same large step, we switch to the fourth-order Runge–Kutta (RK4) method. The error immediately drops many times over: RK4 is fourth-order accurate."
+ },
+ {
+  "k": "21ea44b2",
+  "s": "🧪 Tajriba metodikasi",
+  "ru": "🧪 Методика эксперимента",
+  "en": "🧪 Experiment method"
+ },
+ {
+  "k": "89cd67ba",
+  "s": "💡 Gipoteza",
+  "ru": "💡 Гипотеза",
+  "en": "💡 Hypothesis"
+ },
+ {
+  "k": "8ac91304",
+  "s": "Bir xil vaqt qadamida RK4 usulining xatoligi Eyler usulinikidan bir necha tartib kichik bo‘ladi, qadam ikki marta kamaytirilganda esa Eyler xatoligi taxminan ikki marta kamayadi.",
+  "ru": "При одинаковом шаге погрешность RK4 на несколько порядков меньше, чем у Эйлера, а при уменьшении шага вдвое погрешность Эйлера уменьшается примерно вдвое.",
+  "en": "At the same time step the RK4 error is several orders of magnitude smaller than Euler's, and halving the step roughly halves Euler's error."
+ },
+ {
+  "k": "bd28a62b",
+  "s": "Xulosada gipoteza tasdiqlangan yoki rad etilganini jadvaldagi raqamlar bilan asoslang.",
+  "ru": "В выводе обоснуйте цифрами из таблицы, подтвердилась гипотеза или нет.",
+  "en": "In your conclusion, use the numbers in the table to show whether the hypothesis was confirmed or rejected."
+ },
+ {
+  "k": "f4f75326",
+  "s": "🔍 Xatolik manbalari",
+  "ru": "🔍 Источники погрешностей",
+  "en": "🔍 Sources of error"
+ },
+ {
+  "k": "7bbf6f8c",
+  "s": "Kompyuterda yaxlitlash xatoligi (juda kichik qadamlarda).",
+  "ru": "Ошибка округления на компьютере (при очень малых шагах).",
+  "en": "Computer round-off error (at very small steps)."
+ },
+ {
+  "k": "16bb71d0",
+  "s": "Analitik yechimning soddalashtirilgan (kichik burchak) ko‘rinishi.",
+  "ru": "Упрощённый вид аналитического решения (малые углы).",
+  "en": "A simplified (small-angle) form of the analytical solution."
+ },
+ {
+  "k": "388faaee",
+  "s": "Har bir natija uchun nisbiy xatolikni hisoblang: $\\delta = |\\tilde{x} - x| / |x| \\cdot 100\\,\\%$.",
+  "ru": "Для каждого результата вычислите относительную погрешность: $\\delta = |\\tilde{x} - x| / |x| \\cdot 100\\,\\%$.",
+  "en": "Compute the relative error for each result: $\\delta = |\\tilde{x} - x| / |x| \\cdot 100\\,\\%$."
+ },
+ {
+  "k": "1e42e115",
+  "s": "📊 Natijalar jadvali (shablon)",
+  "ru": "📊 Таблица результатов (шаблон)",
+  "en": "📊 Results table (template)"
+ },
+ {
+  "k": "2cc0b79c",
+  "s": "Qadam $\\Delta t$, s",
+  "ru": "Шаг $\\Delta t$, с",
+  "en": "Step $\\Delta t$, s"
+ },
+ {
+  "k": "0be22667",
+  "s": "Eyler xatoligi",
+  "ru": "Погрешность Эйлера",
+  "en": "Euler error"
+ },
+ {
+  "k": "59bf50a3",
+  "s": "RK4 xatoligi",
+  "ru": "Погрешность RK4",
+  "en": "RK4 error"
+ },
+ {
+  "k": "b2dc7ffb",
+  "s": "Analitik qiymat",
+  "ru": "Аналитическое значение",
+  "en": "Analytical value"
+ },
+ {
+  "k": "7ca17d91",
+  "s": "Kamida uchta o‘lchov o‘tkazing va to‘ldirilgan jadvalni hisobotga ilova qiling.",
+  "ru": "Проведите не менее трёх измерений и приложите заполненную таблицу к отчёту.",
+  "en": "Take at least three measurements and attach the completed table to your report."
  }
 ]

@@ -246,6 +246,30 @@
           <p style="font-size:0.88rem; margin-top:4px;">Gemini orqali Fon Neyman (von Neumann) spektral tahlili va simplektik fazaviy hajm saqlanishini isbotlash.</p>
         </div>
       </div>
+          <div class="ped-support" id="pedagogik-tayanch">
+        <h3>🎓 Pedagogik tayanch</h3>
+        <div class="ped-grid">
+          <div class="ped-card">
+            <h4>🎯 Muammoli vaziyat</h4>
+            <p>Ikki talaba bir xil mayatnik modelini dasturladi. Birinchisida mayatnik soatlab tebranadi, ikkinchisida esa amplituda o‘z-o‘zidan o‘sib, mayatnik aylanib keta boshlaydi. Kod deyarli bir xil — farq qayerda?</p>
+          </div>
+          <div class="ped-card">
+            <h4>🧩 Zarur boshlang‘ich bilimlar</h4>
+            <ul><li>Hosila va differensial tenglama tushunchasi.</li><li><a href="lecture2.html">2-ma’ruza</a>: garmonik ossillyator modeli.</li><li>Nisbiy xatolik: $\delta = |\tilde{x} - x| / |x|$.</li></ul>
+          </div>
+          <div class="ped-card">
+            <h4>⚠️ Tipik noto‘g‘ri tushunchalar</h4>
+            <ul><li><strong>Noto‘g‘ri:</strong> Vaqt qadamini kichraytirsak, xatolik doimo yo‘qoladi.<br><strong>To‘g‘ri:</strong> Xatolik kamayadi, lekin qadamlar soni va yaxlitlash xatoligi ortadi; usul tartibi (Eyler 1, RK4 4) muhimroq.</li><li><strong>Noto‘g‘ri:</strong> Energiya o‘sib borsa, bu fizik effekt.<br><strong>To‘g‘ri:</strong> Yopiq tizimda energiyaning o‘sishi odatda sonli usul beqarorligining belgisi (masalan, oshkor Eyler).</li></ul>
+          </div>
+          <div class="ped-card">
+            <h4>✍️ Ishlangan misol</h4>
+            <p><strong>Masala.</strong> $y' = -y$, $y(0) = 1$ tenglamani Eyler usulida $t = 0{,}1$ gacha yeching: avval $h = 0{,}1$, so‘ng $h = 0{,}05$ qadam bilan. Xatoliklarni solishtiring.</p>
+            <ol><li>Aniq yechim: $y(0{,}1) = e^{-0{,}1} \approx 0{,}904837$.</li><li>$h = 0{,}1$: $y_1 = 1 - 0{,}1 = 0{,}9$, xatolik $\approx 0{,}00484$.</li><li>$h = 0{,}05$: $y_2 = 0{,}95^2 = 0{,}9025$, xatolik $\approx 0{,}00234$.</li></ol>
+            <p><strong>Javob.</strong> Qadam 2 marta kichrayganda xatolik ham taxminan 2 marta kamaydi — Eyler usuli birinchi tartibli.</p>
+          </div>
+        </div>
+      </div>
+    
     </section>
 
     <!-- AI Workflow Diagram Banner -->

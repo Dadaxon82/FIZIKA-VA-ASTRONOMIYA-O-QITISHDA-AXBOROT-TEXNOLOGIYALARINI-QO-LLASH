@@ -226,6 +226,30 @@ function uzExp(x, d) { if (!isFinite(x)) return '\u221e'; if (x === 0) return '0
           <span style="font-size: 0.85rem; color: var(--text-secondary);">HTML5 Canvas jonli arxitektura dvigateli, lag-simulyator, diagnostik test va adabiyotlar.</span>
         </div>
       </div>
+          <div class="ped-support" id="pedagogik-tayanch">
+        <h3>🎓 Pedagogik tayanch</h3>
+        <div class="ped-grid">
+          <div class="ped-card">
+            <h4>🎯 Muammoli vaziyat</h4>
+            <p>Bir xil o‘yin kuchli kompyuterda «tezroq», eski telefonda esa «sekinroq» ishlayapti — jismlar boshqacha tezlikda harakatlanadi. Fizika qurilmaga bog‘liq bo‘lishi mumkinmi?</p>
+          </div>
+          <div class="ped-card">
+            <h4>🧩 Zarur boshlang‘ich bilimlar</h4>
+            <ul><li><a href="lecture4.html">4-ma’ruza</a>: vaqt qadami va sonli integrallash.</li><li>JavaScript asoslari: o‘zgaruvchi, funksiya, sikl.</li><li>Dekart koordinatalar tizimi.</li></ul>
+          </div>
+          <div class="ped-card">
+            <h4>⚠️ Tipik noto‘g‘ri tushunchalar</h4>
+            <ul><li><strong>Noto‘g‘ri:</strong> Har bir kadrda jismni bir xil piksel masofaga siljitish yetarli.<br><strong>To‘g‘ri:</strong> Siljish $\Delta x = v\,\Delta t$ ga teng bo‘lishi kerak, aks holda tezlik FPS ga bog‘liq bo‘lib qoladi.</li><li><strong>Noto‘g‘ri:</strong> Canvas’da $y$ o‘qi yuqoriga yo‘nalgan.<br><strong>To‘g‘ri:</strong> Canvas’da $y$ pastga o‘sadi; fizik koordinatalarni ekranga o‘tkazishda o‘qni teskari aylantirish kerak.</li></ul>
+          </div>
+          <div class="ped-card">
+            <h4>✍️ Ishlangan misol</h4>
+            <p><strong>Masala.</strong> Canvas o‘lchami 800×600 px, fizik maydon kengligi 10 m. $(2{,}5\ \text{m};\ 3\ \text{m})$ nuqta ekranning qayerida chiziladi?</p>
+            <ol><li>Masshtab: $s = 800 / 10 = 80$ px/m.</li><li>$x_{px} = 2{,}5 \cdot 80 = 200$ px.</li><li>$y_{px} = 600 - 3 \cdot 80 = 360$ px (o‘q teskari).</li></ol>
+            <p><strong>Javob.</strong> Nuqta $(200;\ 360)$ px da chiziladi.</p>
+          </div>
+        </div>
+      </div>
+    
     </section>
 
     <!-- TAB 1: AI Diagnostika & Individual Reja -->

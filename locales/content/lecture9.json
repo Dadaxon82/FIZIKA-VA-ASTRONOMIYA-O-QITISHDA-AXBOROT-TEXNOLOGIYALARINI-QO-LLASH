@@ -1378,5 +1378,101 @@
   "s": "<span class=\"num\">8</span>Diagnostik bilim sinovi va ilmiy adabiyotlar",
   "ru": "<span class=\"num\">8</span>Диагностическая проверка знаний и научная литература",
   "en": "<span class=\"num\">8</span>Diagnostic knowledge check and scientific literature"
+ },
+ {
+  "k": "8a648ae5",
+  "s": "🎓 Pedagogik tayanch",
+  "ru": "🎓 Педагогическая опора",
+  "en": "🎓 Teaching support"
+ },
+ {
+  "k": "493aa1ed",
+  "s": "🎯 Muammoli vaziyat",
+  "ru": "🎯 Проблемная ситуация",
+  "en": "🎯 Problem situation"
+ },
+ {
+  "k": "76906b7f",
+  "s": "AI yozgan koddagi koptok birinchi kadrdayoq ekrandan «uchib» chiqib ketdi. Kod sintaktik jihatdan to‘g‘ri, xato xabari yo‘q. Muammo qayerda bo‘lishi mumkin?",
+  "ru": "В коде, написанном ИИ, мяч «вылетел» за экран уже в первом кадре. Синтаксически код верен, сообщений об ошибке нет. Где может быть проблема?",
+  "en": "In AI-written code the ball “flies” off the screen in the very first frame. The code is syntactically correct and shows no error. Where could the problem be?"
+ },
+ {
+  "k": "5c07d14a",
+  "s": "🧩 Zarur boshlang‘ich bilimlar",
+  "ru": "🧩 Необходимые предварительные знания",
+  "en": "🧩 Prerequisites"
+ },
+ {
+  "k": "6074e804",
+  "s": "SI birliklari va ularni o‘zgartirish (ms → s).",
+  "ru": "Единицы СИ и их перевод (мс → с).",
+  "en": "SI units and conversions (ms → s)."
+ },
+ {
+  "k": "7a964545",
+  "s": "⚠️ Tipik noto‘g‘ri tushunchalar",
+  "ru": "⚠️ Типичные заблуждения",
+  "en": "⚠️ Common misconceptions"
+ },
+ {
+  "k": "d7c52e66",
+  "s": "<strong>Noto‘g‘ri:</strong> Prompt qancha uzun bo‘lsa, kod shuncha yaxshi.<br><strong>To‘g‘ri:</strong> Natijani rol, kontekst, aniq parametrlar (birliklari bilan), cheklovlar va chiqish formati belgilaydi, uzunlik emas.",
+  "ru": "<strong>Неверно:</strong> Чем длиннее промпт, тем лучше код.<br><strong>Верно:</strong> Результат определяют роль, контекст, точные параметры (с единицами), ограничения и формат вывода, а не длина.",
+  "en": "<strong>Wrong:</strong> The longer the prompt, the better the code.<br><strong>Right:</strong> Results depend on role, context, exact parameters (with units), constraints and output format, not length."
+ },
+ {
+  "k": "f3bb6aa3",
+  "s": "<strong>Noto‘g‘ri:</strong> Kod ishga tushsa, fizika ham to‘g‘ri.<br><strong>To‘g‘ri:</strong> Sintaktik to‘g‘rilik fizik to‘g‘rilikni bildirmaydi; birinchi qadamni qo‘lda hisoblab solishtirish kerak.",
+  "ru": "<strong>Неверно:</strong> Если код запускается, то и физика верна.<br><strong>Верно:</strong> Синтаксическая правильность не означает физической; первый шаг нужно рассчитать вручную и сравнить.",
+  "en": "<strong>Wrong:</strong> If the code runs, the physics is right.<br><strong>Right:</strong> Syntactic correctness is not physical correctness; compute the first step by hand and compare."
+ },
+ {
+  "k": "76600ec2",
+  "s": "✍️ Ishlangan misol",
+  "ru": "✍️ Разобранный пример",
+  "en": "✍️ Worked example"
+ },
+ {
+  "k": "e6f9b4cb",
+  "s": "<strong>Masala.</strong> AI kodi <code>v += g * dt</code> qatorida <code>dt = 16</code> (millisekund) ishlatgan, $g = 9{,}81$ m/s². Bir kadrda tezlik qanchaga o‘zgaradi va to‘g‘risi qanday?",
+  "ru": "<strong>Задача.</strong> В коде ИИ в строке <code>v += g * dt</code> используется <code>dt = 16</code> (миллисекунды), $g = 9{,}81$ м/с². Насколько меняется скорость за кадр и как правильно?",
+  "en": "<strong>Problem.</strong> AI code uses <code>dt = 16</code> (milliseconds) in the line <code>v += g * dt</code>, with $g = 9.81$ m/s². How much does the speed change per frame, and what is correct?"
+ },
+ {
+  "k": "cd879658",
+  "s": "Xato hisob: $\\Delta v = 9{,}81 \\cdot 16 \\approx 157$ m/s bir kadrda.",
+  "ru": "Ошибочный расчёт: $\\Delta v = 9{,}81 \\cdot 16 \\approx 157$ м/с за кадр.",
+  "en": "Wrong calculation: $\\Delta v = 9.81 \\cdot 16 \\approx 157$ m/s per frame."
+ },
+ {
+  "k": "576c8eba",
+  "s": "To‘g‘ri birlik: $\\Delta t = 16$ ms $= 0{,}016$ s.",
+  "ru": "Правильная единица: $\\Delta t = 16$ мс $= 0{,}016$ с.",
+  "en": "Correct unit: $\\Delta t = 16$ ms $= 0.016$ s."
+ },
+ {
+  "k": "7e017399",
+  "s": "To‘g‘ri hisob: $\\Delta v = 9{,}81 \\cdot 0{,}016 \\approx 0{,}157$ m/s.",
+  "ru": "Правильный расчёт: $\\Delta v = 9{,}81 \\cdot 0{,}016 \\approx 0{,}157$ м/с.",
+  "en": "Correct calculation: $\\Delta v = 9.81 \\cdot 0.016 \\approx 0.157$ m/s."
+ },
+ {
+  "k": "8d55ad29",
+  "s": "<strong>Javob.</strong> Birlik xatosi tezlikni 1000 marta oshirgan. Promptda «barcha kattaliklar SI birliklarida, dt sekundda» deb yozish bunday xatoning oldini oladi.",
+  "ru": "<strong>Ответ.</strong> Ошибка в единицах увеличила скорость в 1000 раз. Фраза в промпте «все величины в СИ, dt в секундах» предотвращает такую ошибку.",
+  "en": "<strong>Answer.</strong> The unit error made the speed 1000 times too large. Writing “all quantities in SI units, dt in seconds” in the prompt prevents it."
+ },
+ {
+  "k": "d44687f6",
+  "s": "<a href=\"lecture7.html\">7-ma’ruza</a>: delta-time va animatsiya sikli.",
+  "ru": "<a href=\"lecture7.html\">Лекция 7</a>: delta-time и цикл анимации.",
+  "en": "<a href=\"lecture7.html\">Lecture 7</a>: delta-time and the animation loop."
+ },
+ {
+  "k": "931b299e",
+  "s": "<a href=\"lecture3.html\">3-ma’ruza</a>: AI vositalari va ularning cheklovlari.",
+  "ru": "<a href=\"lecture3.html\">Лекция 3</a>: инструменты ИИ и их ограничения.",
+  "en": "<a href=\"lecture3.html\">Lecture 3</a>: AI tools and their limitations."
  }
 ]
