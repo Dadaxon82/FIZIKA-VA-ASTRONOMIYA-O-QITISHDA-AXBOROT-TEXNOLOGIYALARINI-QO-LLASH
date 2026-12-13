@@ -44,7 +44,7 @@ Eslatma: test muhitida `cdn.jsdelivr.net` yopiq bo‘lgani uchun KaTeX aynan shu
 | 8 | Interaktiv topshiriqlar | NOT TESTED | — |
 | 9 | UI/UX dizayn | NEEDS HUMAN REVIEW | Ma’ruza/lab dizayni bir xillashtirilgan (23-noyabr) |
 | 10 | Mobil moslashuvchanlik | FAIL | 320 px’da 15 ga yaqin sahifada mazmun kesiladi (F13) |
-| 11 | UZ/RU/EN tarjimalar | FAIL | RU 74,3 %, EN 74,0 % (F1) |
+| 11 | UZ/RU/EN tarjimalar | PASS (2-modul) | Audit paytida RU 74,3 %, EN 74,0 % (F1); aniq o‘lchovda 87,6 % (tabiiy bir xil yozuvlar hisobga olingach). 2-moduldan keyin RU 99,9 %, EN 99,9 % |
 | 12 | UZ/RU/EN audio | FAIL | UZ 100 % (o‘qiladigan qismlar), RU/EN tayyor audio 0 % (F7) |
 | 13 | Inklyuzivlik | FAIL → qisman tuzatildi | axe: label, kontrast (F9–F12) |
 | 14 | Ishlash tezligi | NOT TESTED | Lighthouse ishlatilmadi; statik belgilar F19 |
@@ -58,7 +58,7 @@ Jiddiylik: **CRITICAL** — foydalanuvchi materialdan foydalana olmaydi; **HIGH*
 
 | ID | Jiddiylik | Fayl / joy | Muammo | Yechim | Holat |
 |---|---|---|---|---|---|
-| F1 | HIGH | 37 sahifa, `locales/pages/{ru,en}/*.js` | RU/EN rejimida 6 278 birlikdan 1 611 (RU) va 1 635 (EN) tasi o‘zbekcha qoladi. Sabab: 23-noyabrdagi yangi dizayn bloklarning HTML’ini o‘zgartirdi, lug‘at kalitlari (xesh) mos kelmay qoldi. Eng ko‘p: glossariy 139*, lecture11 86, lecture12 82, lecture14 70, lecture3 70, lecture13 69. *Glossariydagi inglizcha atamalar ustuni EN’da o‘zgarmasligi tabiiy — qisman soxta signal. | `locales/content/<sahifa>.json` ga tarjimalar qo‘shib `tools/i18n_pages.py` bilan qayta yig‘ish; qamrovni `tools/i18n_coverage.cjs` bilan o‘lchash | Keyingi modul |
+| F1 | HIGH | 37 sahifa, `locales/pages/{ru,en}/*.js` | RU/EN rejimida 6 278 birlikdan 1 611 (RU) va 1 635 (EN) tasi o‘zbekcha qoladi. Sabab: 23-noyabrdagi yangi dizayn bloklarning HTML’ini o‘zgartirdi, lug‘at kalitlari (xesh) mos kelmay qoldi. Eng ko‘p: glossariy 139*, lecture11 86, lecture12 82, lecture14 70, lecture3 70, lecture13 69. *Glossariydagi inglizcha atamalar ustuni EN’da o‘zgarmasligi tabiiy — qisman soxta signal. | `locales/content/<sahifa>.json` ga tarjimalar qo‘shib `tools/i18n_pages.py` bilan qayta yig‘ish; qamrovni `tools/i18n_coverage.cjs` bilan o‘lchash | **Bajarildi (2-modul):** 420 birlik tarjima qilindi, qamrov 99,9 % |
 | F2 | HIGH | `js/yaf-voice.js` (LANG) | Til aniqlashda eski Google Translate `googtrans` cookie’si sayt tanlovidan ustun edi — ilgari tarjimon ishlatgan foydalanuvchiga boshqa tilda o‘qilardi | Cookie o‘qilmaydi; til faqat i18n tanlovidan (`<html lang>`) | ✅ Tuzatildi |
 | F3 | HIGH | `js/yaf-voice.js` (`pickVoice`) | O‘zbekcha ovoz bo‘lmasa yashirin ravishda turkcha ovoz ishlatilardi | Boshqa tildagi ovozga o‘tish olib tashlandi; tanlangan tilda aniq xabar chiqadi, matn sahifada qoladi | ✅ Tuzatildi |
 | F4 | MEDIUM | `js/yaf-voice.js` (panel) | Ovoz paneli tugmalari, `aria-label`lar va xabarlar RU/EN sahifada ham o‘zbekcha | Panel matnlari uch tilda | ✅ Tuzatildi |

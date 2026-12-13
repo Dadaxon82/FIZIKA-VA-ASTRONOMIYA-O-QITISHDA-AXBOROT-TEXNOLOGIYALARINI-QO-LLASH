@@ -1,5 +1,13 @@
 # CHANGELOG
 
+## ILIMZIYO 3.0 — `development/ilimziyo-3-translations`
+
+### 2-modul: RU/EN tarjimalar (2026-12-13)
+- 420 ta tarjimasiz matn birligi (ma’ruza rejalari, bo‘lim sarlavhalari, simulyator narratsiyalari, laboratoriya kartalari, birliklar) rus va ingliz tiliga tarjima qilindi: `locales/content/*.json`, `locales/pages/{ru,en}/*.js`.
+- Qamrov: RU 99,9 %, EN 99,9 % (6 277 birlik). Qolgan 7 ta — simulyatorlarning jonli ko‘rsatkichlari.
+- `tools/i18n_coverage.cjs`: `FULL=1` bilan tarjimasiz birliklarning to‘liq matni chiqadi; asl matni bilan bir xil bo‘lishi kerak bo‘lgan yozuvlar endi yetishmayotgan deb sanalmaydi.
+- Tarjimalar inson tomonidan ko‘rib chiqilishi kerak.
+
 ## ILIMZIYO 3.0 — `development/ilimziyo-3-international`
 
 ### 1-to‘plam (2026-12-12)

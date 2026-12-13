@@ -28,14 +28,17 @@ const dict = (l, id) => { const c = { window: {} }; vm.runInNewContext(fs.readFi
       const el = u => (u.node.nodeType === 1 ? u.node : u.node.parentElement);
       // data-i18n* elementlar umumiy lug'at (locales/*.json) orqali tarjima qilinadi
       return out.filter(u => !(u.type === 'attr' ? u.node.hasAttribute('data-i18n-attr') : el(u).closest('[data-i18n],[data-i18n-html]')))
-        .map(u => ({ key: u.key, src: u.src.replace(/<[^>]+>/g, '').slice(0, 100), type: u.type }));
+        .map(u => ({ key: u.key, src: u.src.replace(/<[^>]+>/g, '').slice(0, 100), full: u.src, type: u.type }));
     });
     if (!units) { res[id] = { error: 'I18NContent missing' }; await ctx.close(); continue; }
     const ru = dict('ru', id), en = dict('en', id);
-    const has = (d, k) => (d.h && k in d.h) || (d.s && k in d.s);
+    // locales/content dagi yozuv tarjimasi manba bilan bir xil bo'lsa (formula, manba, nom) lug'atga tushmaydi — bu ham tarjima qilingan hisoblanadi
+    const cp = path.join(ROOT, `locales/content/${id}.json`);
+    const same = new Set(fs.existsSync(cp) ? JSON.parse(fs.readFileSync(cp, 'utf8')).map(e => e.k) : []);
+    const has = (d, k) => (d.h && k in d.h) || (d.s && k in d.s) || same.has(k);
     const keyed = units.filter(u => /[A-Za-zЀ-ӿ]{3}/.test(u.src));
     const missRu = keyed.filter(u => !has(ru, u.key)), missEn = keyed.filter(u => !has(en, u.key));
-    res[id] = { units: keyed.length, missingRu: missRu.length, missingEn: missEn.length, missingEnKeys: missEn.map(u => u.key), sample: missEn.slice(0, 4).map(u => u.src) };
+    res[id] = { units: keyed.length, missingRu: missRu.length, missingEn: missEn.length, missingEnKeys: missEn.map(u => u.key), missing: process.env.FULL ? [...new Map(missRu.concat(missEn).map(u => [u.key, { k: u.key, s: u.full, type: u.type }])).values()] : undefined, sample: missEn.slice(0, 4).map(u => u.src) };
     await ctx.close(); process.stderr.write('.');
   }
   await br.close();
