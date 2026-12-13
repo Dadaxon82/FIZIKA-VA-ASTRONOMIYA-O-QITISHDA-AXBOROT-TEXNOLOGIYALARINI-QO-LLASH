@@ -10,9 +10,9 @@
   <link rel="stylesheet" href="css/main.css">
   <link rel="stylesheet" href="css/components.css">
   <link rel="stylesheet" href="css/simulators.css">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css">
-  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.js"></script>
-  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/contrib/auto-render.min.js"
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css" integrity="sha384-GvrOXuhMATgEsSwCs4smul74iXGOixntILdUW9XmUC6+HX0sLNAK3q71HotJqlAn" crossorigin="anonymous">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.js" integrity="sha384-cpW21h6RZv/phavutF+AuVYrr+dA8xD9zs6FwLpaCct6O9ctzYFfFr4dgmgccOTx" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/contrib/auto-render.min.js" integrity="sha384-+VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4+/RRE05" crossorigin="anonymous"
           onload="renderMathInElement(document.body, {delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}]});"></script>
   <style>
     .prompt-textarea {
@@ -453,7 +453,7 @@
             </div>
             <p id="diag-plan-desc" style="color: var(--text-secondary); font-size: 0.92rem; line-height: 1.65; margin-bottom: 14px;"></p>
             
-            <label style="font-size: 0.85rem; color: var(--accent-amber); font-weight: 600; display: block; margin-bottom: 6px;">
+            <label for="diag-personalized-prompt" style="font-size: 0.85rem; color: var(--accent-amber); font-weight: 600; display: block; margin-bottom: 6px;">
               📋 Claude uchun Shaxsiylashtirilgan Tizimli Prompt:
             </label>
             <textarea id="diag-personalized-prompt" class="prompt-textarea" readonly style="min-height: 90px;"></textarea>
@@ -851,21 +851,21 @@ Ushbu ma’lumotlar asosida IMRaD (Title, Abstract, Introduction, Reverse Engine
 
           <div class="grid-3" style="gap: 14px; margin-bottom: 16px;">
             <div>
-              <label style="font-size: 0.85rem; color: var(--text-main); display: block; margin-bottom: 6px;">
+              <label for="input-student-omega" style="font-size: 0.85rem; color: var(--text-main); display: block; margin-bottom: 6px;">
                 Siklik chastota $\omega_d$ (rad/s):
               </label>
               <input type="text" inputmode="decimal" id="input-student-omega" placeholder="Masalan: 4,469" style="width: 100%; padding: 9px 12px; background:#F3F5F8; border: 1px solid var(--border-color); border-radius: var(--radius-sm); color:#11182B;">
             </div>
 
             <div>
-              <label style="font-size: 0.85rem; color: var(--text-main); display: block; margin-bottom: 6px;">
+              <label for="input-student-beta" style="font-size: 0.85rem; color: var(--text-main); display: block; margin-bottom: 6px;">
                 So‘nish koeffitsiyenti $\beta$ (s⁻¹):
               </label>
               <input type="text" inputmode="decimal" id="input-student-beta" placeholder="Masalan: 0,175" style="width: 100%; padding: 9px 12px; background:#F3F5F8; border: 1px solid var(--border-color); border-radius: var(--radius-sm); color:#11182B;">
             </div>
 
             <div>
-              <label style="font-size: 0.85rem; color: var(--text-main); display: block; margin-bottom: 6px;">
+              <label for="input-student-period" style="font-size: 0.85rem; color: var(--text-main); display: block; margin-bottom: 6px;">
                 Tebranish davri $T$ (sekund):
               </label>
               <input type="text" inputmode="decimal" id="input-student-period" placeholder="Masalan: 1,406" style="width: 100%; padding: 9px 12px; background:#F3F5F8; border: 1px solid var(--border-color); border-radius: var(--radius-sm); color:#11182B;">

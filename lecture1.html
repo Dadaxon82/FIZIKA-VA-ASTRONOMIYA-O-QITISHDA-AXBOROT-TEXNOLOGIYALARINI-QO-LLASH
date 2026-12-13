@@ -10,9 +10,9 @@
   <link rel="stylesheet" href="css/main.css">
   <link rel="stylesheet" href="css/components.css">
   <link rel="stylesheet" href="css/simulators.css">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css">
-  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.js"></script>
-  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/contrib/auto-render.min.js"></script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css" integrity="sha384-GvrOXuhMATgEsSwCs4smul74iXGOixntILdUW9XmUC6+HX0sLNAK3q71HotJqlAn" crossorigin="anonymous">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.js" integrity="sha384-cpW21h6RZv/phavutF+AuVYrr+dA8xD9zs6FwLpaCct6O9ctzYFfFr4dgmgccOTx" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/contrib/auto-render.min.js" integrity="sha384-+VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4+/RRE05" crossorigin="anonymous"></script>
   <script>
     document.addEventListener("DOMContentLoaded", function() {
       if (typeof renderMathInElement !== "undefined") {
@@ -597,17 +597,17 @@
               <h3 style="font-size:1.15rem; margin-bottom:6px;">Parametrlarni boshqarish (RK4)</h3>
 
               <div class="control-group">
-                <label class="control-label">Ip uzunligi L: <span id="val-pendulum-l" class="control-val">2,0 m</span></label>
+                <label for="slider-pendulum-l" class="control-label">Ip uzunligi L: <span id="val-pendulum-l" class="control-val">2,0 m</span></label>
                 <input type="range" id="slider-pendulum-l" data-k="L" class="slider-input" min="0.5" max="4.0" step="0.1" value="2.0">
               </div>
 
               <div class="control-group">
-                <label class="control-label">So‘nish koeffitsiyenti γ: <span id="val-pendulum-gamma" class="control-val">0,15</span></label>
+                <label for="slider-pendulum-gamma" class="control-label">So‘nish koeffitsiyenti γ: <span id="val-pendulum-gamma" class="control-val">0,15</span></label>
                 <input type="range" id="slider-pendulum-gamma" data-k="gamma" class="slider-input" min="0.0" max="0.8" step="0.02" value="0.15">
               </div>
 
               <div class="control-group">
-                <label class="control-label">Erkin tushish tezlanishi g: <span id="val-pendulum-g" class="control-val">9,81 m/s²</span></label>
+                <label for="slider-pendulum-g" class="control-label">Erkin tushish tezlanishi g: <span id="val-pendulum-g" class="control-val">9,81 m/s²</span></label>
                 <input type="range" id="slider-pendulum-g" data-k="g" class="slider-input" min="1.6" max="25.0" step="0.1" value="9.81">
               </div>
 
@@ -652,17 +652,17 @@
               </div>
 
               <div class="control-group">
-                <label class="control-label"><span>Maydon induksiyasi B<sub style="font-size:0.7em;">z</sub>:</span> <span id="val-lorentz-b" class="control-val">1,5 Tl</span></label>
+                <label for="slider-lorentz-b" class="control-label"><span>Maydon induksiyasi B<sub style="font-size:0.7em;">z</sub>:</span> <span id="val-lorentz-b" class="control-val">1,5 Tl</span></label>
                 <input type="range" id="slider-lorentz-b" data-k="B" class="slider-input" min="0.2" max="4.0" step="0.1" value="1.5">
               </div>
 
               <div class="control-group">
-                <label class="control-label"><span>Ko‘ndalang tezlik v<sub style="font-size:0.7em;">⊥</sub>:</span> <span id="val-lorentz-vperp" class="control-val">3,0 m/s</span></label>
+                <label for="slider-lorentz-vperp" class="control-label"><span>Ko‘ndalang tezlik v<sub style="font-size:0.7em;">⊥</sub>:</span> <span id="val-lorentz-vperp" class="control-val">3,0 m/s</span></label>
                 <input type="range" id="slider-lorentz-vperp" data-k="vperp" class="slider-input" min="0.5" max="6.0" step="0.1" value="3.0">
               </div>
 
               <div class="control-group">
-                <label class="control-label"><span>Bo‘ylama tezlik v<sub style="font-size:0.7em;">∥</sub>:</span> <span id="val-lorentz-vpar" class="control-val">1,2 m/s</span></label>
+                <label for="slider-lorentz-vpar" class="control-label"><span>Bo‘ylama tezlik v<sub style="font-size:0.7em;">∥</sub>:</span> <span id="val-lorentz-vpar" class="control-val">1,2 m/s</span></label>
                 <input type="range" id="slider-lorentz-vpar" data-k="vpar" class="slider-input" min="0.0" max="4.0" step="0.1" value="1.2">
               </div>
 
@@ -696,7 +696,7 @@
             <div class="sim-controls">
               <h3 style="font-size:1.15rem; margin-bottom:6px;">Doppler effekti va Max konusi</h3>
               <div class="control-group">
-                <label class="control-label">Max soni M (v/c): <span id="val-doppler-mach" class="control-val">0,70</span></label>
+                <label for="slider-doppler-mach" class="control-label">Max soni M (v/c): <span id="val-doppler-mach" class="control-val">0,70</span></label>
                 <input type="range" id="slider-doppler-mach" data-k="M" class="slider-input" min="0.0" max="1.5" step="0.05" value="0.7">
               </div>
               <div class="sim-info-box">
@@ -729,12 +729,12 @@
             <div class="sim-controls">
               <h3 style="font-size:1.15rem; margin-bottom:6px;" data-i18n="home.simulators.sim_tab4">Yung interferensiyasi</h3>
               <div class="control-group">
-                <label class="control-label">To‘lqin uzunligi λ: <span id="val-optics-wl" class="control-val">532 nm (yashil)</span></label>
+                <label for="slider-optics-wl" class="control-label">To‘lqin uzunligi λ: <span id="val-optics-wl" class="control-val">532 nm (yashil)</span></label>
                 <input type="range" id="slider-optics-wl" data-k="wl" class="slider-input" min="380" max="750" step="5" value="532">
               </div>
 
               <div class="control-group">
-                <label class="control-label">Tirqishlar orasidagi masofa d: <span id="val-optics-d" class="control-val">0,25 mm</span></label>
+                <label for="slider-optics-d" class="control-label">Tirqishlar orasidagi masofa d: <span id="val-optics-d" class="control-val">0,25 mm</span></label>
                 <input type="range" id="slider-optics-d" data-k="d" class="slider-input" min="0.1" max="0.8" step="0.02" value="0.25">
               </div>
             </div>

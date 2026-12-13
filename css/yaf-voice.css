@@ -31,3 +31,8 @@ body.has-player { padding-bottom:6rem; }
   .yaf-player button { width:46px; height:46px; } .yaf-player button.main { width:54px; height:54px; }
   .yaf-here { padding:.6rem .9rem; font-size:.85rem; }
 }
+
+/* O'qish tezligi (0.75×–2×) */
+.yaf-player .rate { height:40px; padding:0 .4rem; border-radius:999px; border:1px solid var(--border-color); background:var(--bg-card-hover,#EEF1F5); color:var(--text-main); font:700 .78rem 'JetBrains Mono',monospace; cursor:pointer; }
+.yaf-player .rate:focus-visible, .yaf-player button:focus-visible { outline:3px solid var(--accent-cyan); outline-offset:2px; }
+@media(pointer:coarse){ .yaf-player .rate { height:46px; } }

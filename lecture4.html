@@ -10,9 +10,9 @@
   <link rel="stylesheet" href="css/main.css">
   <link rel="stylesheet" href="css/components.css">
   <link rel="stylesheet" href="css/simulators.css">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css">
-  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.js"></script>
-  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/contrib/auto-render.min.js"></script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css" integrity="sha384-GvrOXuhMATgEsSwCs4smul74iXGOixntILdUW9XmUC6+HX0sLNAK3q71HotJqlAn" crossorigin="anonymous">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.js" integrity="sha384-cpW21h6RZv/phavutF+AuVYrr+dA8xD9zs6FwLpaCct6O9ctzYFfFr4dgmgccOTx" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/contrib/auto-render.min.js" integrity="sha384-+VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4+/RRE05" crossorigin="anonymous"></script>
   <script>
     document.addEventListener("DOMContentLoaded", function() {
       if (typeof renderMathInElement !== "undefined") {
@@ -498,7 +498,7 @@ Chiqish formati: Har bir xato javob uchun individual metodik yo‘llanma berilsi
           <div class="glass-panel" style="background:#F3F5F8; margin-bottom:20px; padding:16px;">
             <div class="grid-3" style="align-items:center; gap:20px;">
               <div>
-                <label style="font-size:0.85rem; font-weight:700; color:#1C4E9E; display:flex; justify-content:space-between;">
+                <label for="slider-dt" style="font-size:0.85rem; font-weight:700; color:#1C4E9E; display:flex; justify-content:space-between;">
                   <span>Vaqt qadami ($\Delta t$):</span>
                   <span id="val-dt" style="font-family:var(--font-mono); color:#F8FAFC;">0.150 s</span>
                 </label>
@@ -506,7 +506,7 @@ Chiqish formati: Har bir xato javob uchun individual metodik yo‘llanma berilsi
               </div>
 
               <div>
-                <label style="font-size:0.85rem; font-weight:700; color:#047857; display:flex; justify-content:space-between;">
+                <label for="slider-len" style="font-size:0.85rem; font-weight:700; color:#047857; display:flex; justify-content:space-between;">
                   <span>Mayatnik uzunligi ($L$):</span>
                   <span id="val-len" style="font-family:var(--font-mono); color:#F8FAFC;">1.00 m</span>
                 </label>
@@ -514,7 +514,7 @@ Chiqish formati: Har bir xato javob uchun individual metodik yo‘llanma berilsi
               </div>
 
               <div>
-                <label style="font-size:0.85rem; font-weight:700; color:#A16207; display:flex; justify-content:space-between;">
+                <label for="slider-amp" style="font-size:0.85rem; font-weight:700; color:#A16207; display:flex; justify-content:space-between;">
                   <span>Boshlang‘ich burchak ($\theta_0$):</span>
                   <span id="val-amp" style="font-family:var(--font-mono); color:#F8FAFC;">0.50 rad (28.6°)</span>
                 </label>

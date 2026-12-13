@@ -10,9 +10,9 @@
   <link rel="stylesheet" href="css/main.css">
   <link rel="stylesheet" href="css/components.css">
   <link rel="stylesheet" href="css/simulators.css">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css">
-  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.js"></script>
-  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/contrib/auto-render.min.js"
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css" integrity="sha384-GvrOXuhMATgEsSwCs4smul74iXGOixntILdUW9XmUC6+HX0sLNAK3q71HotJqlAn" crossorigin="anonymous">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.js" integrity="sha384-cpW21h6RZv/phavutF+AuVYrr+dA8xD9zs6FwLpaCct6O9ctzYFfFr4dgmgccOTx" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/contrib/auto-render.min.js" integrity="sha384-+VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4+/RRE05" crossorigin="anonymous"
           onload="renderMathInElement(document.body, {delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}]});"></script>
   <style>
     .prompt-textarea {
@@ -439,7 +439,7 @@
           </div>
           <p id="diag10-plan-desc" style="color: var(--text-secondary); line-height: 1.6; margin-bottom: 16px; font-size: 0.95rem;"></p>
 
-          <label style="display: block; font-weight: 600; margin-bottom: 6px; font-size: 0.9rem; color:#11182B;">
+          <label for="diag10-personalized-prompt" style="display: block; font-weight: 600; margin-bottom: 6px; font-size: 0.9rem; color:#11182B;">
             📋 Gemini va TTS Vositalari Uchun Shaxsiylashtirilgan Ssenariy Prompti:
           </label>
           <textarea id="diag10-personalized-prompt" class="prompt-textarea" readonly style="min-height: 130px;"></textarea>
@@ -680,7 +680,7 @@ Matn: "Barcha sayyoralar ellips bo‘ylab harakatlanadi. Quyosh ellips fokusida 
               <h4 style="margin: 0 0 12px 0; color:#11182B; font-size: 1.05rem;">🪐 Kosmik jismni tanlash</h4>
 
               <div style="margin-bottom: 12px;">
-                <label style="display: block; font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 4px;">NASA JPL parametrlari:</label>
+                <label for="lab10-body-select" style="display: block; font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 4px;">NASA JPL parametrlari:</label>
                 <select id="lab10-body-select" data-k="body" style="width: 100%; padding: 8px 10px; background:#F3F5F8; border: 1px solid var(--border-color); color:#11182B; border-radius: var(--radius-sm); font-size: 0.88rem;">
                   <option value="halley" selected>1. Galley kometasi (e = 0,967, o‘ta cho‘ziq)</option>
                   <option value="mars">2. Mars (e = 0,093, sezilarli ellips)</option>

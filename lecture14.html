@@ -10,9 +10,9 @@
   <link rel="stylesheet" href="css/main.css">
   <link rel="stylesheet" href="css/components.css">
   <link rel="stylesheet" href="css/simulators.css">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css">
-  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.js"></script>
-  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/contrib/auto-render.min.js"
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css" integrity="sha384-GvrOXuhMATgEsSwCs4smul74iXGOixntILdUW9XmUC6+HX0sLNAK3q71HotJqlAn" crossorigin="anonymous">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.js" integrity="sha384-cpW21h6RZv/phavutF+AuVYrr+dA8xD9zs6FwLpaCct6O9ctzYFfFr4dgmgccOTx" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/contrib/auto-render.min.js" integrity="sha384-+VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4+/RRE05" crossorigin="anonymous"
           onload="renderMathInElement(document.body, {delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}]});"></script>
 <link rel="icon" type="image/png" href="favicon-32.png">
 <link rel="icon" href="favicon.ico" sizes="any">
@@ -666,13 +666,13 @@ function speakScientificNarration(topic = 'faraday') {
           <!-- Field Controls Group -->
           <div id="field-controls-group" class="grid-3" style="gap: 16px;">
             <div>
-              <label style="font-size: 0.85rem; color: var(--text-secondary); display: block; margin-bottom: 6px;">
+              <label for="sl-charge-q1" style="font-size: 0.85rem; color: var(--text-secondary); display: block; margin-bottom: 6px;">
                 1-Zaryad ($q_1$): <strong id="val-charge-q1" style="color: var(--accent-rose);">+2.0 nKl</strong>
               </label>
               <input type="range" id="sl-charge-q1" data-k="q1" min="-5" max="5" value="2" step="0.5" style="width: 100%;">
             </div>
             <div>
-              <label style="font-size: 0.85rem; color: var(--text-secondary); display: block; margin-bottom: 6px;">
+              <label for="sl-charge-q2" style="font-size: 0.85rem; color: var(--text-secondary); display: block; margin-bottom: 6px;">
                 2-Zaryad ($q_2$): <strong id="val-charge-q2" style="color: var(--accent-cyan);">-2.0 nKl</strong>
               </label>
               <input type="range" id="sl-charge-q2" data-k="q2" min="-5" max="5" value="-2" step="0.5" style="width: 100%;">
@@ -687,13 +687,13 @@ function speakScientificNarration(topic = 'faraday') {
           <!-- Faraday Controls Group -->
           <div id="faraday-controls-group" class="grid-3" style="gap: 16px; display: none;">
             <div>
-              <label style="font-size: 0.85rem; color: var(--text-secondary); display: block; margin-bottom: 6px;">
+              <label for="sl-coil-turns" style="font-size: 0.85rem; color: var(--text-secondary); display: block; margin-bottom: 6px;">
                 G‘altak O‘ramlari ($N$): <strong id="val-coil-turns" style="color: var(--accent-amber);">4 ta</strong>
               </label>
               <input type="range" id="sl-coil-turns" data-k="turns" min="1" max="6" value="4" step="1" style="width: 100%;">
             </div>
             <div>
-              <label style="font-size: 0.85rem; color: var(--text-secondary); display: block; margin-bottom: 6px;">
+              <label for="sl-magnet-speed" style="font-size: 0.85rem; color: var(--text-secondary); display: block; margin-bottom: 6px;">
                 Magnit Harakat Tezligi: <strong id="val-magnet-speed" style="color: var(--accent-emerald);">1.6x</strong>
               </label>
               <input type="range" id="sl-magnet-speed" data-k="mspeed" min="0.5" max="4.0" value="1.6" step="0.2" style="width: 100%;">
@@ -708,25 +708,25 @@ function speakScientificNarration(topic = 'faraday') {
           <!-- RLC Controls Group -->
           <div id="rlc-controls-group" class="grid-4" style="gap: 14px; display: none;">
             <div>
-              <label style="font-size: 0.82rem; color: var(--text-secondary); display: block; margin-bottom: 4px;">
+              <label for="sl-rlc-r" style="font-size: 0.82rem; color: var(--text-secondary); display: block; margin-bottom: 4px;">
                 Qarshilik ($R$): <strong id="val-rlc-r" style="color: var(--accent-amber);">20 Ω</strong>
               </label>
               <input type="range" id="sl-rlc-r" data-k="r" min="5" max="100" value="20" step="5" style="width: 100%;">
             </div>
             <div>
-              <label style="font-size: 0.82rem; color: var(--text-secondary); display: block; margin-bottom: 4px;">
+              <label for="sl-rlc-l" style="font-size: 0.82rem; color: var(--text-secondary); display: block; margin-bottom: 4px;">
                 Induktivlik ($L$): <strong id="val-rlc-l" style="color: var(--accent-emerald);">150 mH</strong>
               </label>
               <input type="range" id="sl-rlc-l" data-k="l" min="0.05" max="0.5" value="0.15" step="0.05" style="width: 100%;">
             </div>
             <div>
-              <label style="font-size: 0.82rem; color: var(--text-secondary); display: block; margin-bottom: 4px;">
+              <label for="sl-rlc-c" style="font-size: 0.82rem; color: var(--text-secondary); display: block; margin-bottom: 4px;">
                 Sig‘im ($C$): <strong id="val-rlc-c" style="color: var(--accent-purple);">120 µF</strong>
               </label>
               <input type="range" id="sl-rlc-c" data-k="c" min="20" max="300" value="120" step="20" style="width: 100%;">
             </div>
             <div>
-              <label style="font-size: 0.82rem; color: var(--text-secondary); display: block; margin-bottom: 4px;">
+              <label for="sl-rlc-freq" style="font-size: 0.82rem; color: var(--text-secondary); display: block; margin-bottom: 4px;">
                 Chastota ($f$): <strong id="val-rlc-freq" style="color: var(--accent-cyan);">50 Hz</strong>
               </label>
               <input type="range" id="sl-rlc-freq" data-k="freq" min="10" max="150" value="50" step="5" style="width: 100%;">

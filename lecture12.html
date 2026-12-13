@@ -10,9 +10,9 @@
   <link rel="stylesheet" href="css/main.css">
   <link rel="stylesheet" href="css/components.css">
   <link rel="stylesheet" href="css/simulators.css">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css">
-  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.js"></script>
-  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/contrib/auto-render.min.js"
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css" integrity="sha384-GvrOXuhMATgEsSwCs4smul74iXGOixntILdUW9XmUC6+HX0sLNAK3q71HotJqlAn" crossorigin="anonymous">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.js" integrity="sha384-cpW21h6RZv/phavutF+AuVYrr+dA8xD9zs6FwLpaCct6O9ctzYFfFr4dgmgccOTx" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/contrib/auto-render.min.js" integrity="sha384-+VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4+/RRE05" crossorigin="anonymous"
           onload="renderMathInElement(document.body, {delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}]});"></script>
 <link rel="icon" type="image/png" href="favicon-32.png">
 <link rel="icon" href="favicon.ico" sizes="any">
@@ -699,19 +699,19 @@ class PhysicsParticle2D {
           <!-- Ramp Controls Group -->
           <div id="ramp-controls-group" class="grid-3" style="gap: 16px;">
             <div>
-              <label style="font-size: 0.85rem; color: var(--text-secondary); display: block; margin-bottom: 6px;">
+              <label for="sl-ramp-angle" style="font-size: 0.85rem; color: var(--text-secondary); display: block; margin-bottom: 6px;">
                 Qiyalik burchagi ($\alpha$): <strong id="val-ramp-angle" style="color: var(--accent-cyan);">30°</strong>
               </label>
               <input type="range" id="sl-ramp-angle" data-k="angle" min="5" max="60" value="30" step="1" style="width: 100%;">
             </div>
             <div>
-              <label style="font-size: 0.85rem; color: var(--text-secondary); display: block; margin-bottom: 6px;">
+              <label for="sl-ramp-mu" style="font-size: 0.85rem; color: var(--text-secondary); display: block; margin-bottom: 6px;">
                 Ishqalanish koeffitsiyenti ($\mu$): <strong id="val-ramp-mu" style="color: var(--accent-amber);">0,15</strong>
               </label>
               <input type="range" id="sl-ramp-mu" data-k="mu" min="0.00" max="0.80" value="0.15" step="0.02" style="width: 100%;">
             </div>
             <div>
-              <label style="font-size: 0.85rem; color: var(--text-secondary); display: block; margin-bottom: 6px;">
+              <label for="sl-mech-mass" style="font-size: 0.85rem; color: var(--text-secondary); display: block; margin-bottom: 6px;">
                 Jism massasi ($m$): <strong id="val-mech-mass" style="color: var(--accent-emerald);">2,0 kg</strong>
               </label>
               <input type="range" id="sl-mech-mass" data-k="mass" min="0.5" max="10.0" value="2.0" step="0.5" style="width: 100%;">
@@ -721,13 +721,13 @@ class PhysicsParticle2D {
           <!-- Collision Controls Group -->
           <div id="collision-controls-group" class="grid-3" style="gap: 16px; display: none;">
             <div>
-              <label style="font-size: 0.85rem; color: var(--text-secondary); display: block; margin-bottom: 6px;">
+              <label for="sl-restitution" style="font-size: 0.85rem; color: var(--text-secondary); display: block; margin-bottom: 6px;">
                 Tiklanish koeffitsiyenti ($e$): <strong id="val-restitution" style="color: var(--accent-cyan);">1,00</strong>
               </label>
               <input type="range" id="sl-restitution" data-k="e" min="0.0" max="1.0" value="1.0" step="0.05" style="width: 100%;">
             </div>
             <div>
-              <label style="font-size: 0.85rem; color: var(--text-secondary); display: block; margin-bottom: 6px;">
+              <label for="sel-integrator" style="font-size: 0.85rem; color: var(--text-secondary); display: block; margin-bottom: 6px;">
                 Integratorni tanlash:
               </label>
               <select id="sel-integrator" class="form-control" style="width: 100%; padding: 7px 10px; background: #F3F5F8; border: 1px solid var(--border-color); color:#11182B; border-radius: var(--radius-sm);">
@@ -736,7 +736,7 @@ class PhysicsParticle2D {
               </select>
             </div>
             <div>
-              <label style="font-size: 0.85rem; color: var(--text-secondary); display: block; margin-bottom: 6px;">
+              <label for="sl-ball-mass" style="font-size: 0.85rem; color: var(--text-secondary); display: block; margin-bottom: 6px;">
                 Zarracha massasi ($m_1$): <strong id="val-ball-mass" style="color: var(--accent-emerald);">2,0 kg</strong>
               </label>
               <input type="range" id="sl-ball-mass" data-k="m1" min="0.5" max="10.0" value="2.0" step="0.5" style="width: 100%;">

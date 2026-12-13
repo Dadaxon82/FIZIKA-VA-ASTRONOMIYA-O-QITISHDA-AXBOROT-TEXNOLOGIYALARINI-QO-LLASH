@@ -10,9 +10,9 @@
   <link rel="stylesheet" href="css/main.css">
   <link rel="stylesheet" href="css/components.css">
   <link rel="stylesheet" href="css/simulators.css">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css">
-  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.js"></script>
-  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/contrib/auto-render.min.js"></script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css" integrity="sha384-GvrOXuhMATgEsSwCs4smul74iXGOixntILdUW9XmUC6+HX0sLNAK3q71HotJqlAn" crossorigin="anonymous">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.js" integrity="sha384-cpW21h6RZv/phavutF+AuVYrr+dA8xD9zs6FwLpaCct6O9ctzYFfFr4dgmgccOTx" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/contrib/auto-render.min.js" integrity="sha384-+VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4+/RRE05" crossorigin="anonymous"></script>
   <script>
     document.addEventListener("DOMContentLoaded", function() {
       if (typeof renderMathInElement !== "undefined") {
@@ -606,17 +606,17 @@ function uzExp(x, d) { if (!isFinite(x)) return '\u221e'; if (x === 0) return '0
               <h3 style="font-size:1.15rem; margin-bottom:6px;">Otish parametrlari (RK4)</h3>
 
               <div class="control-group">
-                <label class="control-label">Boshlang‘ich tezlik v₀: <span id="val-proj-v0" class="control-val">35,0 m/s</span></label>
+                <label for="slider-proj-v0" class="control-label">Boshlang‘ich tezlik v₀: <span id="val-proj-v0" class="control-val">35,0 m/s</span></label>
                 <input type="range" id="slider-proj-v0" data-k="v0" class="slider-input" min="10" max="60" step="1" value="35">
               </div>
 
               <div class="control-group">
-                <label class="control-label">Otish burchagi α: <span id="val-proj-angle" class="control-val">45°</span></label>
+                <label for="slider-proj-angle" class="control-label">Otish burchagi α: <span id="val-proj-angle" class="control-val">45°</span></label>
                 <input type="range" id="slider-proj-angle" data-k="angle" class="slider-input" min="10" max="85" step="1" value="45">
               </div>
 
               <div class="control-group">
-                <label class="control-label">Qarshilik koeffitsiyenti k: <span id="val-proj-k" class="control-val">0,08 m⁻¹</span></label>
+                <label for="slider-proj-k" class="control-label">Qarshilik koeffitsiyenti k: <span id="val-proj-k" class="control-val">0,08 m⁻¹</span></label>
                 <input type="range" id="slider-proj-k" data-k="k" class="slider-input" min="0.0" max="0.25" step="0.01" value="0.08">
               </div>
 
@@ -695,7 +695,7 @@ function uzExp(x, d) { if (!isFinite(x)) return '\u221e'; if (x === 0) return '0
               <h3 style="font-size:1.15rem; margin-bottom:6px;">To‘qnashuv parametrlari</h3>
 
               <div class="control-group">
-                <label class="control-label">Tiklanish koeffitsiyenti e: <span id="val-col-e" class="control-val">1,00 (elastik)</span></label>
+                <label for="slider-col-e" class="control-label">Tiklanish koeffitsiyenti e: <span id="val-col-e" class="control-val">1,00 (elastik)</span></label>
                 <input type="range" id="slider-col-e" data-k="e" class="slider-input" min="0.0" max="1.0" step="0.05" value="1.0">
               </div>
 

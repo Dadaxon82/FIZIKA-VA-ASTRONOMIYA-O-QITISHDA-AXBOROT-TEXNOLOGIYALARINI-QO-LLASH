@@ -10,9 +10,9 @@
   <link rel="stylesheet" href="css/main.css">
   <link rel="stylesheet" href="css/components.css">
   <link rel="stylesheet" href="css/simulators.css">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css">
-  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.js"></script>
-  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/contrib/auto-render.min.js"
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css" integrity="sha384-GvrOXuhMATgEsSwCs4smul74iXGOixntILdUW9XmUC6+HX0sLNAK3q71HotJqlAn" crossorigin="anonymous">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.js" integrity="sha384-cpW21h6RZv/phavutF+AuVYrr+dA8xD9zs6FwLpaCct6O9ctzYFfFr4dgmgccOTx" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/contrib/auto-render.min.js" integrity="sha384-+VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4+/RRE05" crossorigin="anonymous"
           onload="renderMathInElement(document.body, {delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}]});"></script>
   <script>
 /* O‘zbekcha son formati: o‘nli vergul va minus belgisi (−) */
@@ -608,7 +608,7 @@ Natijalarni A, B, C klasterlarga ajratib, 4 haftalik laboratoriya rejasini tuz.
               <h4 style="color:#1C4E9E; margin-bottom:14px;">🎛️ Dvigatel rejimlari va parametrlari:</h4>
               
               <div class="slider-group" style="margin-bottom:14px;">
-                <label style="font-size:0.88rem; display:block; margin-bottom:6px; color:#11182B;">Fizik integratsiya rejimi:</label>
+                <label for="arch-mode" style="font-size:0.88rem; display:block; margin-bottom:6px; color:#11182B;">Fizik integratsiya rejimi:</label>
                 <select id="arch-mode" data-k="mode" style="width:100%; padding:8px 12px; background:#F3F5F8; border:1px solid #334155; color:#11182B; border-radius:6px;">
                   <option value="fixed-interp">1. Qat’iy Δt + alfa-interpolyatsiya (G. Fiedler; tavsiya etiladi)</option>
                   <option value="fixed">2. Qat’iy Δt akkumulyatori (interpolyatsiyasiz)</option>
