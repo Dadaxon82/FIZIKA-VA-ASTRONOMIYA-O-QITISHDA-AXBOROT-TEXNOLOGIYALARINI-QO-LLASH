@@ -1,5 +1,7 @@
 # ILIMZIYO 2.0 — Ochiq elektron darslik
 
+[![DOI](https://zenodo.org/badge/1376269311.svg)](https://zenodo.org/badge/latestdoi/1376269311)
+
 Fizika va astronomiya o‘qitishda axborot texnologiyalarini qo‘llash fanining ochiq elektron darsligi.
 
 Tarkib: 15 ta ma’ruza, 15 ta laboratoriya, 15 ta mustaqil ta’lim mavzusi (har biri 4 soat, jami 60 soat) va alohida 15 ta metodik yo‘riqnoma. Astronomiya, interaktiv simulyator va lug‘at materiallari saqlangan.
