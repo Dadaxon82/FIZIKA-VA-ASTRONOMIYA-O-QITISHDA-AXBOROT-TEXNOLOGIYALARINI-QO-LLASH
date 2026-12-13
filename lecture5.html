@@ -251,6 +251,30 @@ function uzExp(x, d) { if (!isFinite(x)) return '\u221e'; if (x === 0) return '0
           <p style="font-size:0.88rem; margin-top:4px;">Kepler elliptik harakati va Maksvell-Bolsman tezliklar taqsimoti jonli telemetriyali veb-simulyatori.</p>
         </div>
       </div>
+          <div class="ped-support" id="pedagogik-tayanch">
+        <h3>🎓 Pedagogik tayanch</h3>
+        <div class="ped-grid">
+          <div class="ped-card">
+            <h4>🎯 Muammoli vaziyat</h4>
+            <p>1000 ta radioaktiv yadrodan 5 sekunddan keyin aynan nechta yadro qoladi? Formula bitta son beradi, tajriba esa har safar boshqa son. Qaysi biri «to‘g‘ri»?</p>
+          </div>
+          <div class="ped-card">
+            <h4>🧩 Zarur boshlang‘ich bilimlar</h4>
+            <ul><li>Ehtimollik va o‘rtacha qiymat tushunchalari.</li><li>Eksponensial funksiya: $e^{-x}$.</li><li><a href="lecture4.html">4-ma’ruza</a>: model aniqligi va xatoliklar.</li></ul>
+          </div>
+          <div class="ped-card">
+            <h4>⚠️ Tipik noto‘g‘ri tushunchalar</h4>
+            <ul><li><strong>Noto‘g‘ri:</strong> Stoxastik model — bu noaniq yoki «noto‘g‘ri» model.<br><strong>To‘g‘ri:</strong> Stoxastik model tasodifiy jarayonlarni (yemirilish, diffuziya) aniq statistik qonuniyatlar orqali to‘g‘ri tasvirlaydi.</li><li><strong>Noto‘g‘ri:</strong> Statik model faqat harakatsiz jismlar uchun.<br><strong>To‘g‘ri:</strong> Statik model vaqtga bog‘liq bo‘lmagan holatni tasvirlaydi (masalan, muvozanat), dinamik model esa vaqt bo‘yicha o‘zgarishni.</li></ul>
+          </div>
+          <div class="ped-card">
+            <h4>✍️ Ishlangan misol</h4>
+            <p><strong>Masala.</strong> $N_0 = 1000$ ta yadro, yemirilish doimiysi $\lambda = 0{,}1$ s⁻¹. $t = 5$ s dan keyin deterministik bashorat va stoxastik tarqoqlikni toping.</p>
+            <ol><li>Deterministik model: $N = N_0 e^{-\lambda t} = 1000 \cdot e^{-0{,}5} \approx 607$.</li><li>Bitta yadroning saqlanish ehtimoli: $p = e^{-0{,}5} \approx 0{,}607$.</li><li>Binomial tarqoqlik: $\sigma = \sqrt{N_0 p (1-p)} \approx 15$.</li></ol>
+            <p><strong>Javob.</strong> O‘rtacha 607 ta yadro qoladi, alohida tajribalar odatda $607 \pm 15$ oralig‘ida bo‘ladi. Ikkala model ham to‘g‘ri, faqat turli savolga javob beradi.</p>
+          </div>
+        </div>
+      </div>
+    
     </section>
 
     <!-- AI Workflow Diagram Banner -->

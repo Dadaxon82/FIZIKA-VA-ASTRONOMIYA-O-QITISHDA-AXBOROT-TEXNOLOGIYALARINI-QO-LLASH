@@ -1,5 +1,14 @@
 # CHANGELOG
 
+## ILIMZIYO 3.0 — `development/ilimziyo-3-pedagogy`
+
+### 4-modul: Pedagogik bo‘limlar (2026-12-13)
+- 15 ma’ruzaning 1-bo‘limiga «🎓 Pedagogik tayanch»: muammoli vaziyat (hook), zarur boshlang‘ich bilimlar (oldingi ma’ruzalarga havola bilan), 2 ta tipik noto‘g‘ri tushuncha va to‘g‘risi, qadamma-qadam ishlangan misol.
+- 15 laboratoriyaning 1-bo‘limiga «🧪 Tajriba metodikasi»: gipoteza, natijalar jadvali shabloni, xatolik manbalari va nisbiy xatolik formulasi.
+- Barcha yangi matnlar UZ/RU/EN; ovoz (MP3) merge’dan keyin avtomatik yaratiladi.
+- `js/i18n-content.js` + `js/a11y.js`: kontrast tuzatilgan elementlarda tarjima kaliti asl `style` bo‘yicha hisoblanadi (keyin qo‘shilgan matnlar ham tarjima qilinadi).
+- `lecture8.html`: 1-bo‘limdagi yopilmagan `.grid-3` yopildi.
+
 ## ILIMZIYO 3.0 — `development/ilimziyo-3-a11y`
 
 ### 3-modul: Accessibility (2026-12-13)

@@ -1018,5 +1018,101 @@
   "s": "<span class=\"num\">9</span>4-ma’ruza diagnostika testi (3 ta ilmiy savol)",
   "ru": "<span class=\"num\">9</span>Диагностический тест к лекции 4 (3 научных вопроса)",
   "en": "<span class=\"num\">9</span>Lecture 4 diagnostic test (3 scientific questions)"
+ },
+ {
+  "k": "8a648ae5",
+  "s": "🎓 Pedagogik tayanch",
+  "ru": "🎓 Педагогическая опора",
+  "en": "🎓 Teaching support"
+ },
+ {
+  "k": "493aa1ed",
+  "s": "🎯 Muammoli vaziyat",
+  "ru": "🎯 Проблемная ситуация",
+  "en": "🎯 Problem situation"
+ },
+ {
+  "k": "55f7e66c",
+  "s": "Ikki talaba bir xil mayatnik modelini dasturladi. Birinchisida mayatnik soatlab tebranadi, ikkinchisida esa amplituda o‘z-o‘zidan o‘sib, mayatnik aylanib keta boshlaydi. Kod deyarli bir xil — farq qayerda?",
+  "ru": "Два студента запрограммировали одну и ту же модель маятника. У первого маятник качается часами, у второго амплитуда сама растёт и маятник начинает вращаться. Код почти одинаковый — в чём разница?",
+  "en": "Two students coded the same pendulum model. In the first, the pendulum swings for hours; in the second, the amplitude grows on its own until the pendulum starts spinning. The code is almost identical. Where is the difference?"
+ },
+ {
+  "k": "5c07d14a",
+  "s": "🧩 Zarur boshlang‘ich bilimlar",
+  "ru": "🧩 Необходимые предварительные знания",
+  "en": "🧩 Prerequisites"
+ },
+ {
+  "k": "9283f162",
+  "s": "Hosila va differensial tenglama tushunchasi.",
+  "ru": "Понятие производной и дифференциального уравнения.",
+  "en": "The idea of a derivative and a differential equation."
+ },
+ {
+  "k": "d980b7c2",
+  "s": "Nisbiy xatolik: $\\delta = |\\tilde{x} - x| / |x|$.",
+  "ru": "Относительная погрешность: $\\delta = |\\tilde{x} - x| / |x|$.",
+  "en": "Relative error: $\\delta = |\\tilde{x} - x| / |x|$."
+ },
+ {
+  "k": "7a964545",
+  "s": "⚠️ Tipik noto‘g‘ri tushunchalar",
+  "ru": "⚠️ Типичные заблуждения",
+  "en": "⚠️ Common misconceptions"
+ },
+ {
+  "k": "fc1510b8",
+  "s": "<strong>Noto‘g‘ri:</strong> Vaqt qadamini kichraytirsak, xatolik doimo yo‘qoladi.<br><strong>To‘g‘ri:</strong> Xatolik kamayadi, lekin qadamlar soni va yaxlitlash xatoligi ortadi; usul tartibi (Eyler 1, RK4 4) muhimroq.",
+  "ru": "<strong>Неверно:</strong> Если уменьшить шаг по времени, погрешность всегда исчезает.<br><strong>Верно:</strong> Погрешность уменьшается, но растут число шагов и ошибка округления; важнее порядок метода (Эйлер 1, RK4 4).",
+  "en": "<strong>Wrong:</strong> Making the time step smaller always removes the error.<br><strong>Right:</strong> The error shrinks, but the step count and round-off error grow; the method's order (Euler 1, RK4 4) matters more."
+ },
+ {
+  "k": "cb964140",
+  "s": "<strong>Noto‘g‘ri:</strong> Energiya o‘sib borsa, bu fizik effekt.<br><strong>To‘g‘ri:</strong> Yopiq tizimda energiyaning o‘sishi odatda sonli usul beqarorligining belgisi (masalan, oshkor Eyler).",
+  "ru": "<strong>Неверно:</strong> Если энергия растёт, это физический эффект.<br><strong>Верно:</strong> В замкнутой системе рост энергии обычно признак неустойчивости численного метода (например, явного Эйлера).",
+  "en": "<strong>Wrong:</strong> If energy keeps growing, it is a physical effect.<br><strong>Right:</strong> In a closed system, growing energy is usually a sign of numerical instability (for example, explicit Euler)."
+ },
+ {
+  "k": "76600ec2",
+  "s": "✍️ Ishlangan misol",
+  "ru": "✍️ Разобранный пример",
+  "en": "✍️ Worked example"
+ },
+ {
+  "k": "1f4821c1",
+  "s": "<strong>Masala.</strong> $y' = -y$, $y(0) = 1$ tenglamani Eyler usulida $t = 0{,}1$ gacha yeching: avval $h = 0{,}1$, so‘ng $h = 0{,}05$ qadam bilan. Xatoliklarni solishtiring.",
+  "ru": "<strong>Задача.</strong> Решите уравнение $y' = -y$, $y(0) = 1$ методом Эйлера до $t = 0{,}1$: сначала с шагом $h = 0{,}1$, затем $h = 0{,}05$. Сравните погрешности.",
+  "en": "<strong>Problem.</strong> Solve $y' = -y$, $y(0) = 1$ with Euler's method up to $t = 0.1$, first with step $h = 0.1$, then $h = 0.05$. Compare the errors."
+ },
+ {
+  "k": "c7f1dbcb",
+  "s": "Aniq yechim: $y(0{,}1) = e^{-0{,}1} \\approx 0{,}904837$.",
+  "ru": "Точное решение: $y(0{,}1) = e^{-0{,}1} \\approx 0{,}904837$.",
+  "en": "Exact solution: $y(0.1) = e^{-0.1} \\approx 0.904837$."
+ },
+ {
+  "k": "56e04c26",
+  "s": "$h = 0{,}1$: $y_1 = 1 - 0{,}1 = 0{,}9$, xatolik $\\approx 0{,}00484$.",
+  "ru": "$h = 0{,}1$: $y_1 = 1 - 0{,}1 = 0{,}9$, погрешность $\\approx 0{,}00484$.",
+  "en": "$h = 0.1$: $y_1 = 1 - 0.1 = 0.9$, error $\\approx 0.00484$."
+ },
+ {
+  "k": "0be58740",
+  "s": "$h = 0{,}05$: $y_2 = 0{,}95^2 = 0{,}9025$, xatolik $\\approx 0{,}00234$.",
+  "ru": "$h = 0{,}05$: $y_2 = 0{,}95^2 = 0{,}9025$, погрешность $\\approx 0{,}00234$.",
+  "en": "$h = 0.05$: $y_2 = 0.95^2 = 0.9025$, error $\\approx 0.00234$."
+ },
+ {
+  "k": "aaaa3432",
+  "s": "<strong>Javob.</strong> Qadam 2 marta kichrayganda xatolik ham taxminan 2 marta kamaydi — Eyler usuli birinchi tartibli.",
+  "ru": "<strong>Ответ.</strong> При уменьшении шага в 2 раза погрешность тоже уменьшилась примерно в 2 раза — метод Эйлера первого порядка.",
+  "en": "<strong>Answer.</strong> Halving the step roughly halved the error: Euler's method is first order."
+ },
+ {
+  "k": "4e4b4928",
+  "s": "<a href=\"lecture2.html\">2-ma’ruza</a>: garmonik ossillyator modeli.",
+  "ru": "<a href=\"lecture2.html\">Лекция 2</a>: модель гармонического осциллятора.",
+  "en": "<a href=\"lecture2.html\">Lecture 2</a>: the harmonic oscillator model."
  }
 ]

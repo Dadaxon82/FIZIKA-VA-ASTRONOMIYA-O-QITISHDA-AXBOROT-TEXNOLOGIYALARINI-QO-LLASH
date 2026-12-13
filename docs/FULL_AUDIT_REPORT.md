@@ -93,11 +93,11 @@ Sahifa matnidan kalit iboralar qidirildi (taxminiy, NEEDS HUMAN REVIEW):
 | Adabiyotlar bo‘limi | 15/15 | 15/15 |
 | DOI’li manbalar | 7/15 (1–7, 9-ma’ruzalarda 0) | 6/15 (7–15-lab’larda 0) |
 | Blum taksonomiyasi topshiriqlari | 10/15 | 3/15 |
-| Muammoli vaziyat (Hook) | 0/15 | — |
-| Tipik noto‘g‘ri tushunchalar | 2/15 (1, 10) | 0/15 |
-| Ishlangan misollar | 0/15 | — |
-| Zarur boshlang‘ich bilimlar | 2/15 | 2/15 |
-| Gipoteza | — | 2/15 (4, 5) |
+| Muammoli vaziyat (Hook) | 0/15 → 15/15 (4-modul) | — |
+| Tipik noto‘g‘ri tushunchalar | 2/15 → 15/15 (4-modul) | 0/15 |
+| Ishlangan misollar | 0/15 → 15/15 (4-modul) | — |
+| Zarur boshlang‘ich bilimlar | 2/15 → 15/15 (4-modul) | 2/15 |
+| Gipoteza | — | 2/15 → 15/15 (4-modul) |
 | CSV yuklab olish | — | 0/15 |
 
 Bu bandlarni qo‘shish yangi ilmiy-metodik matn yozishni talab qiladi va mavzu muallifi bilan kelishilishi kerak. Mavjud bo‘lmagan manba, DOI yoki natija o‘ylab topilmaydi.

@@ -93,3 +93,20 @@ html[data-theme="dark"] body { background: var(--bg-primary); }
   .pager { grid-template-columns: 1fr; }
   .pager .card.next { text-align: left; }
 }
+
+/* --- Pedagogik tayanch (ma'ruza) va Tajriba metodikasi (laboratoriya) --- */
+.ped-support { margin-top: 1.5rem; padding-top: 1.25rem; border-top: 1px dashed var(--border-color); }
+.ped-support > h3 { font-size: 1.15rem; margin: 0 0 .9rem; color: var(--text-main); }
+.ped-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.ped-card { background: var(--bg-card-hover); border: 1px solid var(--border-color); border-radius: 10px; padding: 14px 16px; font-size: .92rem; line-height: 1.55; }
+.ped-card h4 { font-size: .98rem; margin: 0 0 .5rem; color: var(--accent-cyan); }
+.ped-card p { margin: 0 0 .5rem; }
+.ped-card ul, .ped-card ol { margin: 0; padding-left: 1.2rem; }
+.ped-card li { margin-bottom: .4rem; }
+.ped-wide { grid-column: 1 / -1; }
+.ped-support .table-wrap { overflow-x: auto; }
+.ped-table { width: 100%; border-collapse: collapse; margin-bottom: .5rem; }
+.ped-table th, .ped-table td { border: 1px solid var(--border-color); padding: 6px 8px; text-align: left; font-size: .85rem; }
+.ped-table td { height: 1.8rem; }
+@media (max-width: 768px) { .ped-grid { grid-template-columns: minmax(0, 1fr); } }
+@media print { .ped-card { background: #fff; } }

@@ -220,6 +220,30 @@
           <span style="font-size: 0.85rem; color: var(--text-secondary);">HTML5 Canvas Prompt Workbench va Sandbox, jonli kod muharriri, diagnostika testi va APA-7 manbalar.</span>
         </div>
       </div>
+          <div class="ped-support" id="pedagogik-tayanch">
+        <h3>🎓 Pedagogik tayanch</h3>
+        <div class="ped-grid">
+          <div class="ped-card">
+            <h4>🎯 Muammoli vaziyat</h4>
+            <p>AI yozgan koddagi koptok birinchi kadrdayoq ekrandan «uchib» chiqib ketdi. Kod sintaktik jihatdan to‘g‘ri, xato xabari yo‘q. Muammo qayerda bo‘lishi mumkin?</p>
+          </div>
+          <div class="ped-card">
+            <h4>🧩 Zarur boshlang‘ich bilimlar</h4>
+            <ul><li><a href="lecture7.html">7-ma’ruza</a>: delta-time va animatsiya sikli.</li><li><a href="lecture3.html">3-ma’ruza</a>: AI vositalari va ularning cheklovlari.</li><li>SI birliklari va ularni o‘zgartirish (ms → s).</li></ul>
+          </div>
+          <div class="ped-card">
+            <h4>⚠️ Tipik noto‘g‘ri tushunchalar</h4>
+            <ul><li><strong>Noto‘g‘ri:</strong> Prompt qancha uzun bo‘lsa, kod shuncha yaxshi.<br><strong>To‘g‘ri:</strong> Natijani rol, kontekst, aniq parametrlar (birliklari bilan), cheklovlar va chiqish formati belgilaydi, uzunlik emas.</li><li><strong>Noto‘g‘ri:</strong> Kod ishga tushsa, fizika ham to‘g‘ri.<br><strong>To‘g‘ri:</strong> Sintaktik to‘g‘rilik fizik to‘g‘rilikni bildirmaydi; birinchi qadamni qo‘lda hisoblab solishtirish kerak.</li></ul>
+          </div>
+          <div class="ped-card">
+            <h4>✍️ Ishlangan misol</h4>
+            <p><strong>Masala.</strong> AI kodi <code>v += g * dt</code> qatorida <code>dt = 16</code> (millisekund) ishlatgan, $g = 9{,}81$ m/s². Bir kadrda tezlik qanchaga o‘zgaradi va to‘g‘risi qanday?</p>
+            <ol><li>Xato hisob: $\Delta v = 9{,}81 \cdot 16 \approx 157$ m/s bir kadrda.</li><li>To‘g‘ri birlik: $\Delta t = 16$ ms $= 0{,}016$ s.</li><li>To‘g‘ri hisob: $\Delta v = 9{,}81 \cdot 0{,}016 \approx 0{,}157$ m/s.</li></ol>
+            <p><strong>Javob.</strong> Birlik xatosi tezlikni 1000 marta oshirgan. Promptda «barcha kattaliklar SI birliklarida, dt sekundda» deb yozish bunday xatoning oldini oladi.</p>
+          </div>
+        </div>
+      </div>
+    
     </section>
 
     <!-- TAB 1: AI Diagnostika & Individual Reja -->

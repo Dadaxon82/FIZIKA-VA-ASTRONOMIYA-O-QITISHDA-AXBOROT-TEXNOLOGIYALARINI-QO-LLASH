@@ -1006,5 +1006,101 @@
   "s": "<span class=\"num\">8</span>7-ma’ruza diagnostika testi (3 ta ilmiy savol)",
   "ru": "<span class=\"num\">8</span>Диагностический тест к лекции 7 (3 научных вопроса)",
   "en": "<span class=\"num\">8</span>Lecture 7 diagnostic test (3 scientific questions)"
+ },
+ {
+  "k": "8a648ae5",
+  "s": "🎓 Pedagogik tayanch",
+  "ru": "🎓 Педагогическая опора",
+  "en": "🎓 Teaching support"
+ },
+ {
+  "k": "493aa1ed",
+  "s": "🎯 Muammoli vaziyat",
+  "ru": "🎯 Проблемная ситуация",
+  "en": "🎯 Problem situation"
+ },
+ {
+  "k": "a0cf3103",
+  "s": "Bir xil o‘yin kuchli kompyuterda «tezroq», eski telefonda esa «sekinroq» ishlayapti — jismlar boshqacha tezlikda harakatlanadi. Fizika qurilmaga bog‘liq bo‘lishi mumkinmi?",
+  "ru": "Одна и та же игра на мощном компьютере идёт «быстрее», а на старом телефоне «медленнее» — тела движутся с разной скоростью. Может ли физика зависеть от устройства?",
+  "en": "The same game runs “faster” on a powerful computer and “slower” on an old phone, so bodies move at different speeds. Can physics depend on the device?"
+ },
+ {
+  "k": "5c07d14a",
+  "s": "🧩 Zarur boshlang‘ich bilimlar",
+  "ru": "🧩 Необходимые предварительные знания",
+  "en": "🧩 Prerequisites"
+ },
+ {
+  "k": "b40e6ca1",
+  "s": "JavaScript asoslari: o‘zgaruvchi, funksiya, sikl.",
+  "ru": "Основы JavaScript: переменная, функция, цикл.",
+  "en": "JavaScript basics: variables, functions, loops."
+ },
+ {
+  "k": "339d9d33",
+  "s": "Dekart koordinatalar tizimi.",
+  "ru": "Декартова система координат.",
+  "en": "The Cartesian coordinate system."
+ },
+ {
+  "k": "7a964545",
+  "s": "⚠️ Tipik noto‘g‘ri tushunchalar",
+  "ru": "⚠️ Типичные заблуждения",
+  "en": "⚠️ Common misconceptions"
+ },
+ {
+  "k": "4a006665",
+  "s": "<strong>Noto‘g‘ri:</strong> Har bir kadrda jismni bir xil piksel masofaga siljitish yetarli.<br><strong>To‘g‘ri:</strong> Siljish $\\Delta x = v\\,\\Delta t$ ga teng bo‘lishi kerak, aks holda tezlik FPS ga bog‘liq bo‘lib qoladi.",
+  "ru": "<strong>Неверно:</strong> Достаточно сдвигать тело в каждом кадре на одно и то же число пикселей.<br><strong>Верно:</strong> Смещение должно быть $\\Delta x = v\\,\\Delta t$, иначе скорость будет зависеть от FPS.",
+  "en": "<strong>Wrong:</strong> Moving a body by the same number of pixels each frame is enough.<br><strong>Right:</strong> The displacement must be $\\Delta x = v\\,\\Delta t$, otherwise the speed depends on the frame rate."
+ },
+ {
+  "k": "cf965420",
+  "s": "<strong>Noto‘g‘ri:</strong> Canvas’da $y$ o‘qi yuqoriga yo‘nalgan.<br><strong>To‘g‘ri:</strong> Canvas’da $y$ pastga o‘sadi; fizik koordinatalarni ekranga o‘tkazishda o‘qni teskari aylantirish kerak.",
+  "ru": "<strong>Неверно:</strong> В Canvas ось $y$ направлена вверх.<br><strong>Верно:</strong> В Canvas $y$ растёт вниз; при переводе физических координат на экран ось нужно перевернуть.",
+  "en": "<strong>Wrong:</strong> On a canvas the $y$ axis points up.<br><strong>Right:</strong> On a canvas $y$ grows downward; the axis must be flipped when mapping physical coordinates to the screen."
+ },
+ {
+  "k": "76600ec2",
+  "s": "✍️ Ishlangan misol",
+  "ru": "✍️ Разобранный пример",
+  "en": "✍️ Worked example"
+ },
+ {
+  "k": "00856b2e",
+  "s": "<strong>Masala.</strong> Canvas o‘lchami 800×600 px, fizik maydon kengligi 10 m. $(2{,}5\\ \\text{m};\\ 3\\ \\text{m})$ nuqta ekranning qayerida chiziladi?",
+  "ru": "<strong>Задача.</strong> Размер Canvas 800×600 px, ширина физической области 10 м. Где на экране будет нарисована точка $(2{,}5\\ \\text{m};\\ 3\\ \\text{m})$?",
+  "en": "<strong>Problem.</strong> The canvas is 800×600 px and the physical area is 10 m wide. Where on the screen is the point $(2.5\\ \\text{m},\\ 3\\ \\text{m})$ drawn?"
+ },
+ {
+  "k": "3e4e69fd",
+  "s": "Masshtab: $s = 800 / 10 = 80$ px/m.",
+  "ru": "Масштаб: $s = 800 / 10 = 80$ px/м.",
+  "en": "Scale: $s = 800 / 10 = 80$ px/m."
+ },
+ {
+  "k": "bc1ce4ef",
+  "s": "$x_{px} = 2{,}5 \\cdot 80 = 200$ px.",
+  "ru": "$x_{px} = 2{,}5 \\cdot 80 = 200$ px.",
+  "en": "$x_{px} = 2.5 \\cdot 80 = 200$ px."
+ },
+ {
+  "k": "b4b62228",
+  "s": "$y_{px} = 600 - 3 \\cdot 80 = 360$ px (o‘q teskari).",
+  "ru": "$y_{px} = 600 - 3 \\cdot 80 = 360$ px (ось перевёрнута).",
+  "en": "$y_{px} = 600 - 3 \\cdot 80 = 360$ px (axis flipped)."
+ },
+ {
+  "k": "0faafc4e",
+  "s": "<strong>Javob.</strong> Nuqta $(200;\\ 360)$ px da chiziladi.",
+  "ru": "<strong>Ответ.</strong> Точка рисуется в $(200;\\ 360)$ px.",
+  "en": "<strong>Answer.</strong> The point is drawn at $(200,\\ 360)$ px."
+ },
+ {
+  "k": "5c98a3f2",
+  "s": "<a href=\"lecture4.html\">4-ma’ruza</a>: vaqt qadami va sonli integrallash.",
+  "ru": "<a href=\"lecture4.html\">Лекция 4</a>: шаг по времени и численное интегрирование.",
+  "en": "<a href=\"lecture4.html\">Lecture 4</a>: time step and numerical integration."
  }
 ]
