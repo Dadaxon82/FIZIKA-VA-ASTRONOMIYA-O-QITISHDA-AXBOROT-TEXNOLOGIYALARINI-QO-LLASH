@@ -1,5 +1,14 @@
 # CHANGELOG
 
+## ILIMZIYO 3.0 — `development/ilimziyo-3-a11y`
+
+### 3-modul: Accessibility (2026-12-13)
+- `js/a11y.js` (yangi, barcha 41 sahifada): nomsiz slayder/`select`/maydonlarni ko‘rinib turgan matnga `aria-labelledby` bilan bog‘laydi; scroll bo‘ladigan formulalar va kod bloklarini klaviaturadan fokuslanadigan qiladi; past kontrastli matn rangini o‘sha tusda 4.5:1 gacha moslaydi (JS keyin o‘zgartirgan ranglar va tun rejimi ham hisobga olinadi).
+- `css/main.css`: `--text-muted` #5B6478, `--accent-amber` #8A5306, `--accent-rose` #BE123C.
+- `css/i18n.css`: ≤480 px ekranlar uchun formulalar, inline gridlar, tugma/label qatorlari, sarlavha.
+- `css/lecture-redesign.css`: mundarija tugmasi 24×24 px.
+- axe-core (WCAG 2.2 AA): 495 → 0 (kun va tun rejimi). `tests/a11y-contrast.test.cjs` (4 test).
+
 ## ILIMZIYO 3.0 — `development/ilimziyo-3-translations`
 
 ### 2-modul: RU/EN tarjimalar (2026-12-13)

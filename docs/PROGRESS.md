@@ -2,12 +2,12 @@
 
 Bu fayl keyingi seans ishni shu joydan davom ettirishi uchun. Har modul tugaganda yangilanadi.
 
-**Branch:** `development/ilimziyo-3-translations` (asos: `main` @ `55bc4d8`; 1-to‘plam PR #52 orqali `main`ga qo‘shilgan). `main`ga to‘g‘ridan-to‘g‘ri push va merge qilinmaydi — faqat Pull Request orqali, muallif tasdig‘i bilan.
+**Branch:** `development/ilimziyo-3-a11y` (asos: `main` @ `3551cec`; 1-modul PR #52, 2-modul PR #53 orqali `main`ga qo‘shilgan). `main`ga to‘g‘ridan-to‘g‘ri push va merge qilinmaydi — faqat Pull Request orqali, muallif tasdig‘i bilan.
 
 ## Joriy bosqich
 
-2-modul (RU/EN tarjima bo‘shliqlari) bajarildi va PR sifatida ko‘rib chiqishga berildi.
-Keyingi bosqich: **accessibility qoldiqlari** (pastga qarang).
+3-modul (accessibility: nomlar, kontrast, 320 px) bajarildi va PR sifatida ko‘rib chiqishga berildi.
+Keyingi bosqich: canvas tavsiflari va skip-link, so‘ng pedagogik struktura (pastga qarang).
 
 ## Bajarilgan ishlar
 
@@ -18,6 +18,7 @@ Keyingi bosqich: **accessibility qoldiqlari** (pastga qarang).
 | 3 | Formula ovozlashtirish | Integral/yig‘indi chegaralari, vektor, aksentlar, matritsa, trigonometriya, `\implies`, `\mathcal` va boshqa 30+ buyruq; noma’lum buyruqlar `YAF_TTS.unknown`da qayd etiladi | `tests/formula-narration.test.cjs` (7 test) |
 | 4 | Accessibility | 94 ta slayder/maydon `<label for>` bilan bog‘landi; barcha sahifalarga `prefers-reduced-motion`; 15-ma’ruza iframe’iga `title` | axe-core qayta o‘lchandi (hisobotda) |
 | 6 | RU/EN tarjima | 420 ta yangi matn birligi (sahifalar bo‘yicha 721 yozuv) `locales/content/*.json` ga qo‘shildi, lug‘atlar qayta yig‘ildi. Qamrov RU 99,9 %, EN 99,9 %. Qolgan 7 ta birlik simulyatorlarning jonli ko‘rsatkichlari (masalan `56 FPS`, `2,14 kPa`) — ular JS tomonidan har kadrda yangilanadi, lug‘at bilan qoplanmaydi | `tools/i18n_coverage.cjs` (40 sahifa, 6 277 birlik) |
+| 7 | Accessibility | Yangi `js/a11y.js` (41 sahifa): nomsiz forma elementlarini ko‘rinib turgan matnga bog‘laydi, scroll hududlarini fokuslanadigan qiladi, past kontrastli matn rangini o‘sha tusda 4.5:1 gacha moslaydi (keyin JS o‘zgartirgan ranglar ham, tun rejimi ham). `css/main.css` ranglari to‘qlashtirildi; `css/i18n.css` da ≤480 px qoidalari | axe-core (WCAG 2.2 AA): 495 → 0 (kun), tun rejimida 0; 320 px’da kesilish 12 sahifa → 1 (3 px); `tests/a11y-contrast.test.cjs` |
 | 5 | Xavfsizlik | KaTeX CDN (33 sahifa) uchun SRI `integrity` + `crossorigin` | Xeshlar npm’dagi `katex@0.16.8` fayllaridan hisoblandi va rasmiy qiymatlarga mos |
 
 ## Keyingi vazifalar (ustuvorlik bo‘yicha)
@@ -25,8 +26,8 @@ Keyingi bosqich: **accessibility qoldiqlari** (pastga qarang).
 1. **RU/EN tarjimalarni inson ko‘rigi** — 2-modul tarjimalari mashina-yordamida yozildi; fan o‘qituvchisi/tarjimon ko‘rib chiqishi kerak. Simulyatorlarning jonli ko‘rsatkichlari va `locales/content/_js.json` dagi JS satrlari alohida tekshirilmagan.
 2. **RU/EN neyron audio** — muallif 2026-12-12 da tasdiqladi. Kod tayyor (`audio/<til>/`, `tts_extract.py --lang`, `ovoz.yml` uch til). MP3 lar `main`ga merge’dan keyin Actions’da yaratiladi (RU ≈1 335, EN ≈1 595 fragment; tarjima qilinmagan bloklar chetlab o‘tiladi). Tarjimalar to‘ldirilgach qayta ishga tushganda qolganlari qo‘shiladi.
 3. **Formula yangilanishidan keyingi UZ MP3** — 2 237 fragmentdan 135 tasining matni yaxshilandi; `main`ga merge’dan so‘ng `ovoz.yml` faqat shularni qayta yaratadi. Merge’gacha bu fragmentlar brauzer ovozida o‘qiladi.
-4. **Accessibility qoldiqlari** — rang kontrasti (axe `color-contrast`), nomsiz `select`lar (lab2 rubrikasi va b.), canvas’lar uchun matnli tavsif, skip-link.
-5. **320 px’da kesilayotgan mazmun** — 15 ga yaqin sahifada inline formulalar va konteynerlar ekrandan chiqib, `body{overflow-x:hidden}` sababli kesiladi (ro‘yxat hisobotda).
+4. **Accessibility qoldiqlari** — canvas’lar uchun matnli tavsif (68 ta), skip-link; ekran o‘quvchi bilan qo‘lda sinov (TEST QILINMAGAN).
+5. **320 px** — faqat lecture4’dagi bitta inline formula 3 px chiqadi; real telefonlarda ko‘rib chiqish kerak.
 6. **Pedagogik struktura** — ma’ruzalarda Hook, Misconceptions, Worked Examples, Prerequisites bo‘limlari yo‘q; laboratoriyalarda gipoteza/natijalar jadvali/xatolik tahlili notekis. Mazmun muallif bilan kelishib qo‘shiladi.
 7. **Ilmiy manbalar** — 1–7, 9-ma’ruzalar va 7–15-laboratoriyalarda DOI’li manba yo‘q; manbalar faqat tekshirilgan holda qo‘shiladi.
 8. Simulyatsiyalar uchun aniqlik testlari (energiya saqlanishi, analitik yechim bilan solishtirish).
