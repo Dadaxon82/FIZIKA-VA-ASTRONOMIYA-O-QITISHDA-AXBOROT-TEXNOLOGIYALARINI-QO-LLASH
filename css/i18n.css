@@ -274,3 +274,20 @@ html body {
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
 }
+
+/* Tor ekranlar (320–480 px): sahifa body{overflow-x:hidden} bilan kesilib
+   qolmasligi uchun keng formulalar o'z ichida suriladi, qatordagi tugmalar
+   keyingi qatorga o'tadi, forma elementlari konteynerdan chiqmaydi. */
+@media (max-width: 480px) {
+  .katex-display { overflow-x: auto; overflow-y: hidden; max-width: 100%; }
+  .grid-2, .grid-3, .grid-4 { grid-template-columns: minmax(0, 1fr); }
+  select, input, textarea, img, svg, video, iframe { max-width: 100%; }
+  .badge { white-space: normal; }
+  .nav-actions { gap: 6px; flex-shrink: 0; }
+  .nav-actions > .btn, .nav-actions .i18n-switcher--compact:not(.i18n-switcher--floating) { display: none !important; } /* menyu (drawer) ichida bor */
+  .nav-logo { min-width: 0; flex-shrink: 1; }
+  .nav-logo-text { white-space: normal; }
+  div:has(> .btn + .btn), div:has(> button + button), div:has(> label + select), div:has(> label + label), [style*="space-between"] { flex-wrap: wrap; }
+  [style*="grid-template-columns"] { grid-template-columns: minmax(0, 1fr) !important; }
+  [style*="grid-template-columns"] > * { min-width: 0; }
+}
