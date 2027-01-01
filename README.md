@@ -16,7 +16,7 @@ Brauzerda avval 1440px va 390px ekranlar uchun bosh sahifa, simulyator, qidiruv 
 
 ## Yakuniy yozma ish (mashq rejimi)
 
-`yakuniy-yozma-ish.html` — namunaviy variantda yozma javob yozish mashqi. Savollar darslikning ochiq “Muammoli vaziyat” bloklaridan olingan. Javoblar faqat foydalanuvchi brauzerida saqlanadi, hech qayerga yuborilmaydi va ball qo‘yilmaydi; natija sahifasi qo‘lda tuzilgan namuna. Repozitoriy ochiq bo‘lgani uchun rasmiy savollar banki, rubrika va talaba ma’lumotlari bu yerga joylanmaydi. Kod: `js/yozma-ish.js`, `css/yozma-ish.css`.
+`yakuniy-yozma-ish.html` — yakuniy nazoratning 30 ta umumiy varianti (har birida 3 ta savol va 2 ta keys, har biri 20 ball) bo‘yicha yozma javob yozish sahifasi. Variantlar: `js/yozma-ish-variantlar.js`. Javoblar faqat foydalanuvchi brauzerida saqlanadi, hech qayerga yuborilmaydi va ball qo‘yilmaydi; natija sahifasi qo‘lda tuzilgan namuna. Repozitoriy ochiq bo‘lgani uchun kutilgan javoblar, rubrika va talaba ma’lumotlari bu yerga joylanmaydi. Kod: `js/yozma-ish.js`, `css/yozma-ish.css`.
 
 ## Ovozli o‘qish (YAF Voice)
 

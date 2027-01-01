@@ -4,12 +4,12 @@ const test = require("node:test"), assert = require("node:assert/strict");
 const fs = require("node:fs"), path = require("node:path");
 const root = path.resolve(__dirname, "..");
 const read = p => fs.readFileSync(path.join(root, p), "utf8");
-const { validateVariant, grade, weakest, VARIANTS, SAMPLE } = require("../js/yozma-ish.js");
-const V = VARIANTS[0];
+const { validateVariant, grade, weakest, VARIANTS, DEMO, SAMPLE } = require("../js/yozma-ish.js");
+const V = DEMO;
 const result = f => ({ items: V.questions.map(q => ({ id: q.id, points: Object.fromEntries(q.criteria.map(c => [c.id, f(c, q)])) })) });
 
 test("Har variant maksimumi 100, mezonlar yig'indisi savol maksimumiga teng", () => {
-  for (const v of VARIANTS) assert.deepEqual(validateVariant(v), []);
+  for (const v of [DEMO, ...VARIANTS]) assert.deepEqual(validateVariant(v), []);
   const bad = structuredClone(V);
   bad.questions[0].max = 21;
   assert.equal(validateVariant(bad).length, 2);
@@ -45,8 +45,18 @@ test("Nosoz natijada ball chiqmaydi, o'qituvchi tekshiruvi so'raladi", () => {
   }
 });
 
+test("30 ta variant: 5 tadan topshiriq, har biri 20 ball, mavzular va matnlar takrorlanmaydi", () => {
+  assert.equal(VARIANTS.length, 30);
+  for (const v of VARIANTS) {
+    assert.deepEqual(v.questions.map(q => q.max), [20, 20, 20, 20, 20]);
+    assert.equal(new Set(v.questions.map(q => q.topic)).size, 5, v.id);
+    for (const q of v.questions) for (const f of [q.lecture, `lab${q.topic}.html`]) assert.ok(fs.existsSync(path.join(root, f)), f);
+  }
+  assert.equal(new Set(VARIANTS.flatMap(v => v.questions.map(q => q.text))).size, 150);
+});
+
 test("Demo savollar darslikdagi ochiq matndan aynan olingan, havolalar haqiqiy bo'limga olib boradi", () => {
-  for (const q of VARIANTS.flatMap(v => v.questions)) {
+  for (const q of DEMO.questions) {
     const [file, anchor] = q.lecture.split("#");
     const html = read(file);
     assert.ok(html.includes(`<p>${q.text}</p>`), q.id + ": matn darslikda topilmadi");
@@ -57,8 +67,8 @@ test("Demo savollar darslikdagi ochiq matndan aynan olingan, havolalar haqiqiy b
 });
 
 test("Sahifa rasmiy baholash emasligini aytadi, tarmoqqa hech narsa yubormaydi", () => {
-  const html = read("yakuniy-yozma-ish.html"), js = read("js/yozma-ish.js");
-  assert.match(html, /Bu rasmiy imtihon emas/);
+  const html = read("yakuniy-yozma-ish.html"), js = read("js/yozma-ish.js") + read("js/yozma-ish-variantlar.js");
+  assert.match(html, /ball qo‘yilmaydi/);
   assert.match(html, /baholash HEMIS platformasida/);
   assert.match(read("index.html"), /href="yakuniy-yozma-ish\.html"/);
   assert.doesNotMatch(js, /fetch\(|XMLHttpRequest|sendBeacon|WebSocket|api[_-]?key/i);

@@ -8,11 +8,9 @@
 .yi-facts { display: flex; flex-wrap: wrap; gap: 6px 24px; margin: 12px 0 0; padding: 0; list-style: none; color: var(--text-secondary); }
 .yi-main ol, .yi-main ul:not(.yi-facts):not(.yi-criteria) { padding-left: 22px; }
 .yi-main li { margin-bottom: 6px; }
-.yi-main select { font: inherit; padding: 10px 14px; border: 1px solid #7A8496; border-radius: var(--radius-sm); background: var(--bg-card); color: var(--text-main); }
-.yi-variants { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 16px; margin-top: 12px; }
-.yi-variant { font: inherit; text-align: left; display: grid; gap: 6px; padding: 20px; background: var(--bg-card); color: var(--text-main); border: 1px solid #7A8496; border-radius: var(--radius-md); cursor: pointer; }
+.yi-variants { display: grid; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: 12px; margin-top: 12px; }
+.yi-variant { font: inherit; font-weight: 700; padding: 14px 8px; background: var(--bg-card); color: var(--text-main); border: 1px solid #7A8496; border-radius: var(--radius-md); cursor: pointer; }
 .yi-variant:hover { border-color: var(--accent-cyan); background: var(--bg-card-hover); }
-.yi-variant span { color: var(--text-secondary); font-size: 0.9rem; }
 .yi-main :focus-visible, .yi-dialog :focus-visible { outline: 3px solid var(--accent-cyan); outline-offset: 2px; }
 .yi-status { position: sticky; top: 76px; z-index: 5; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 16px; }
 .yi-status progress { flex: 1; min-width: 120px; accent-color: var(--accent-cyan); }
