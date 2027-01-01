@@ -1,8 +1,8 @@
 /**
- * YOZMA-ISH.JS — "Yakuniy yozma ish" sahifasi (mashq / demo rejimi).
+ * YOZMA-ISH.JS — "Yakuniy yozma ish" sahifasi (mashq rejimi).
  *
- * Savollar darslikning ochiq "Muammoli vaziyat" bloklaridan aynan olingan;
- * rasmiy savollar banki bu yerda YO'Q va bo'lmasligi kerak (repozitoriy ochiq).
+ * 30 ta variant matni js/yozma-ish-variantlar.js faylida. Kutilgan javoblar va
+ * rubrika bu yerda YO'Q va bo'lmasligi kerak (repozitoriy ochiq).
  * Javoblar hech qayerga yuborilmaydi: faqat shu brauzerning localStorage'ida turadi.
  */
 (function (root) {
@@ -53,32 +53,27 @@
   const weakest = graded => graded.questions.filter(q => q.score < q.max)
     .sort((a, b) => (b.max - b.score) - (a.max - a.score)).slice(0, 3);
 
-  /* ---------- Demo ma'lumotlari ---------- */
+  /* ---------- Variantlar ---------- */
   // Mezon vaznlari (8/6/4/2) — namuna; rasmiy taqsimotni mas'ul o'qituvchi tasdiqlaydi.
   const CRITERIA = [['ilmiy', 8], ['asos', 6], ['misol', 4], ['aniqlik', 2]];
   const question = (id, topic, anchor, text) => ({
-    id, topic, text, max: 20, lecture: `lecture${topic}.html#${anchor}`,
+    id, topic, text, max: 20, lecture: `lecture${topic}.html${anchor}`,
     criteria: CRITERIA.map(([cid, max]) => ({ id: cid, max }))
   });
-  const VARIANTS = [
-    { id: 'DEMO-1', questions: [
-      question('D1-1', 3, 'vread-pre1', 'Chat-bot sizga «uzunligi 1 m bo‘lgan matematik mayatnikning davri 1 s» deb javob berdi. Bu javobga ishonasizmi? Uni bir daqiqada qanday tekshirasiz?'),
-      question('D1-2', 4, 'tab-sec2', 'Ikki talaba bir xil mayatnik modelini dasturladi. Birinchisida mayatnik soatlab tebranadi, ikkinchisida esa amplituda o‘z-o‘zidan o‘sib, mayatnik aylanib keta boshlaydi. Kod deyarli bir xil — farq qayerda?'),
-      question('D1-3', 6, 'tab-sec2', 'Qiya taxtada turgan quti nega ba’zan sirpanadi, ba’zan esa tinch turadi? Buni kompyuter qanday «biladi»?'),
-      question('D1-4', 7, 'tab-sec3', 'Bir xil o‘yin kuchli kompyuterda «tezroq», eski telefonda esa «sekinroq» ishlayapti — jismlar boshqacha tezlikda harakatlanadi. Fizika qurilmaga bog‘liq bo‘lishi mumkinmi?'),
-      question('D1-5', 15, 'vread-pre1', 'Yerto‘ladagi radon gazi bir necha kunda «yo‘qoladimi»? Agar uning yarim yemirilish davri 3,82 sutka bo‘lsa, 10 kundan keyin qancha qismi qoladi?')
-    ] },
-    { id: 'DEMO-2', questions: [
-      question('D2-1', 1, 'vread-pre1', 'Telefoningizdagi o‘yinda koptok yerga urilib, har safar avvalgidan balandroq sakraydi. Bunday animatsiyada qaysi fizik qonun buzilgan va sun’iy intellekt yozgan kodda buni qanday aniqlash mumkin?'),
-      question('D2-2', 5, 'tab-sec3', '1000 ta radioaktiv yadrodan 5 sekunddan keyin aynan nechta yadro qoladi? Formula bitta son beradi, tajriba esa har safar boshqa son. Qaysi biri «to‘g‘ri»?'),
-      question('D2-3', 8, 'tab-sec3', 'Bilyard o‘yinida bir shar ikkinchisiga urilib, o‘zi to‘xtab qoladi, ikkinchisi esa xuddi shu tezlikda ketadi. Kod buni qanday hisoblaydi va qachon bunday bo‘lmaydi?'),
-      question('D2-4', 10, 'vread-pre1', 'Mars Quyosh atrofini Yerdan sekinroq aylanadi. Faqat uning Quyoshgacha masofasini bilib, Mars yili necha Yer yiliga tengligini hisoblay olasizmi?'),
-      question('D2-5', 12, 'vread-pre1', 'Futbolchi to‘pni qanday burchak ostida tepsa, u eng uzoqqa uchadi? Havo qarshiligi bu javobni o‘zgartiradimi?')
-    ] }
-  ];
+  const VARIANTS = (typeof module === 'object' ? require('./yozma-ish-variantlar.js') : root.YOZMA_ISH_VARIANTLAR)
+    .map((items, v) => ({ id: 'V' + (v + 1), questions: items.map(([topic, text], i) => question(`V${v + 1}-${i + 1}`, topic, '', text)) }));
+
+  // Natija namunasi uchun alohida mashq varianti: darslikning ochiq "Muammoli vaziyat" savollari.
+  const DEMO = { id: 'DEMO-1', questions: [
+    question('D1-1', 3, '#vread-pre1', 'Chat-bot sizga «uzunligi 1 m bo‘lgan matematik mayatnikning davri 1 s» deb javob berdi. Bu javobga ishonasizmi? Uni bir daqiqada qanday tekshirasiz?'),
+    question('D1-2', 4, '#tab-sec2', 'Ikki talaba bir xil mayatnik modelini dasturladi. Birinchisida mayatnik soatlab tebranadi, ikkinchisida esa amplituda o‘z-o‘zidan o‘sib, mayatnik aylanib keta boshlaydi. Kod deyarli bir xil — farq qayerda?'),
+    question('D1-3', 6, '#tab-sec2', 'Qiya taxtada turgan quti nega ba’zan sirpanadi, ba’zan esa tinch turadi? Buni kompyuter qanday «biladi»?'),
+    question('D1-4', 7, '#tab-sec3', 'Bir xil o‘yin kuchli kompyuterda «tezroq», eski telefonda esa «sekinroq» ishlayapti — jismlar boshqacha tezlikda harakatlanadi. Fizika qurilmaga bog‘liq bo‘lishi mumkinmi?'),
+    question('D1-5', 15, '#vread-pre1', 'Yerto‘ladagi radon gazi bir necha kunda «yo‘qoladimi»? Agar uning yarim yemirilish davri 3,82 sutka bo‘lsa, 10 kundan keyin qancha qismi qoladi?')
+  ] };
 
   // Natija sahifasi ko'rinishini ko'rsatish uchun qo'lda tuzilgan namuna (haqiqiy talaba ishi emas).
-  const SAMPLE = { variant: 'DEMO-1', items: [
+  const SAMPLE = { items: [
     { id: 'D1-1', points: { ilmiy: 8, asos: 6, misol: 3, aniqlik: 2 },
       answer: 'Ishonmayman. T = 2π√(L/g) = 2π√(1/9,81) ≈ 2,01 s. Kalkulyatorda yoki WolframAlpha’da tekshiraman.',
       good: 'Formula to‘g‘ri tanlangan, son qiymat va birlik to‘g‘ri, tekshirish yo‘li ko‘rsatilgan.',
@@ -104,7 +99,7 @@
       advice: 'Yemirilish qonunini qayta o‘qing, 1, 2 va 3 davrdan keyin qolgan ulushni jadvalga yozing.' }
   ] };
 
-  const api = { validateVariant, grade, weakest, VARIANTS, SAMPLE };
+  const api = { validateVariant, grade, weakest, VARIANTS, DEMO, SAMPLE };
   if (typeof module === 'object' && module.exports) { module.exports = api; return; }
 
   /* ---------- Sahifa ---------- */
@@ -117,10 +112,11 @@
     ilmiy: tr('critScience', 'Ilmiy to‘g‘rilik'), asos: tr('critReason', 'Asoslash va hisob'),
     misol: tr('critExample', 'Misol va metodika'), aniqlik: tr('critPrecision', 'Aniqlik va birliklar')
   }[id]);
-  const variantName = v => tr('variantName', '{n}-variant (namuna)', { n: VARIANTS.indexOf(v) + 1 });
+  const variantName = v => tr('variantName', 'Variant {n}', { n: VARIANTS.indexOf(v) + 1 });
+  const itemName = i => i < 3 ? tr('questionNo', '{n}-savol', { n: i + 1 }) : tr('caseNo', '{n}-keys', { n: i + 1 });
   const time = iso => new Date(iso).toLocaleString([], { dateStyle: 'short', timeStyle: 'short' });
 
-  let state = null;      // { group, variant, answers: {id: matn}, submitted?: {no, at} }
+  let state = null;      // { variant, answers: {id: matn}, submitted?: {no, at} }
   let sampleOpen = false;
 
   function load() {
@@ -148,16 +144,14 @@
   }
 
   function renderStart() {
-    $('yi-variants').innerHTML = VARIANTS.map(v => `<button type="button" class="yi-variant" data-variant="${v.id}">
-      <strong>${esc(variantName(v))}</strong>
-      <span>${esc(tr('variantMeta', '{n} ta savol · 100 ball', { n: v.questions.length }))}</span></button>`).join('');
+    $('yi-variants').innerHTML = VARIANTS.map(v => `<button type="button" class="yi-variant" data-variant="${v.id}">${esc(variantName(v))}</button>`).join('');
   }
 
   function renderWrite() {
     const v = current();
-    $('yi-write-title').textContent = variantName(v);
+    $('yi-write-title').textContent = tr('control', 'Yakuniy nazorat') + '. ' + variantName(v);
     $('yi-questions').innerHTML = v.questions.map((q, i) => `<div class="glass-panel yi-question">
-      <div class="yi-qhead"><span class="badge badge-cyan">${esc(tr('questionNo', '{n}-savol', { n: i + 1 }))}</span>
+      <div class="yi-qhead"><span class="badge badge-cyan">${esc(itemName(i))}</span>
       <span class="yi-max">${esc(tr('maxPoints', 'ko‘pi bilan {n} ball', { n: q.max }))}</span></div>
       <label for="a-${q.id}" lang="uz">${esc(q.text)}</label>
       <textarea id="a-${q.id}" data-q="${q.id}" rows="7" lang="uz"></textarea></div>`).join('');
@@ -184,14 +178,14 @@
     $('yi-at').textContent = time(state.submitted.at);
     $('yi-answers').innerHTML = current().questions.map((q, i) => {
       const a = (state.answers[q.id] || '').trim();
-      return `<div class="glass-panel yi-question"><span class="badge badge-cyan">${esc(tr('questionNo', '{n}-savol', { n: i + 1 }))}</span>
+      return `<div class="glass-panel yi-question"><span class="badge badge-cyan">${esc(itemName(i))}</span>
         <p lang="uz"><strong>${esc(q.text)}</strong></p>
         <p class="yi-answer" lang="uz">${a ? esc(a) : `<em>${esc(tr('noAnswer', 'Javob yozilmagan'))}</em>`}</p>${links(q)}</div>`;
     }).join('');
   }
 
   function renderSample() {
-    const v = VARIANTS.find(x => x.id === SAMPLE.variant), g = grade(v, SAMPLE);
+    const v = DEMO, g = grade(v, SAMPLE);
     if (g.status !== 'ok') { $('yi-sample-body').textContent = tr('review', 'O‘qituvchi tekshiruvi talab etiladi'); return; }
     const part = (key, label, text) => text ? `<p><strong>${esc(tr(key, label))}</strong> <span lang="uz">${esc(text)}</span></p>` : '';
     $('yi-sample-body').innerHTML = `<div class="glass-panel yi-total"><span class="yi-score">${g.total} / 100</span>
@@ -214,9 +208,8 @@
   function download() {
     const v = current();
     const lines = [tr('fileTitle', 'Yakuniy yozma ish — mashq rejimi (rasmiy topshiriq emas)'),
-      variantName(v), tr('group', 'Guruh') + ': ' + state.group,
-      state.submitted.no + ' · ' + time(state.submitted.at), ''];
-    v.questions.forEach((q, i) => lines.push(`${i + 1}. ${q.text}`, '', (state.answers[q.id] || '').trim() || '—', ''));
+      variantName(v), state.submitted.no + ' · ' + time(state.submitted.at), ''];
+    v.questions.forEach((q, i) => lines.push(`${itemName(i)}. ${q.text}`, '', (state.answers[q.id] || '').trim() || '—', ''));
     const a = document.createElement('a');
     a.href = URL.createObjectURL(new Blob([lines.join('\n')], { type: 'text/plain;charset=utf-8' }));
     a.download = state.submitted.no + '.txt';
@@ -227,7 +220,7 @@
   $('yi-variants').addEventListener('click', e => {
     const b = e.target.closest('[data-variant]');
     if (!b) return;
-    state = load() || { group: $('yi-group').value, variant: b.dataset.variant, answers: {} };
+    state = load() || { variant: b.dataset.variant, answers: {} };
     const ok = save();
     render(true);
     if (!ok) progress(false);
@@ -251,14 +244,14 @@
     const stored = load();
     if (stored && stored.submitted) state = stored; // boshqa oynada allaqachon yakunlangan
     else {
-      state.submitted = { no: 'DEMO-' + Array.from(crypto.getRandomValues(new Uint8Array(4)), b => b.toString(16).padStart(2, '0')).join('').toUpperCase(), at: new Date().toISOString() };
+      state.submitted = { no: 'YN-' + Array.from(crypto.getRandomValues(new Uint8Array(4)), b => b.toString(16).padStart(2, '0')).join('').toUpperCase(), at: new Date().toISOString() };
       save();
     }
     render(true);
   });
 
   for (const b of document.querySelectorAll('[data-reset]')) b.addEventListener('click', () => {
-    if (!confirm(tr('resetConfirm', 'Yozilgan javoblar shu qurilmadan o‘chiriladi. Davom etasizmi?'))) return;
+    if (answered().length && !confirm(tr('resetConfirm', 'Yozilgan javoblar shu qurilmadan o‘chiriladi. Davom etasizmi?'))) return;
     try { localStorage.removeItem(KEY); } catch (e) { /* xotira yopiq */ }
     state = null;
     render(true);
