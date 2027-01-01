@@ -101,3 +101,5 @@ pre, code { max-width:100%; overflow-x:auto; -webkit-overflow-scrolling:touch; }
 .cert-doc { width:100%; height:auto; border-radius:10px; border:1px solid var(--line); box-shadow:0 10px 24px rgba(17,24,43,.1); }
 .footer a { color:var(--footer-heading); font-weight:600; text-decoration:none; } .footer a:hover { text-decoration:underline; }
 @media(max-width:640px) { .author-card { text-align:center; } }
+/* "Yakuniy yozma ish" havolasi qo'shilgach keng ekranda menyu bir qatorda qolishi uchun */
+@media(min-width:1521px) { .nav-links { gap:.1rem; } .nav-links a { padding-inline:.3rem; } .brand small { display:none; } }

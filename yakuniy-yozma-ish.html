@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script src="js/i18n-boot.js"></script>
+  <meta name="description" content="Namunaviy variantda yozma ish yozish mashqi: savollar, avtomatik saqlash va natija namunasi.">
+  <title>Yakuniy yozma ish | FIZIKA va SUN’IY INTELLEKT</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/mustaqil-public.css">
+  <link rel="stylesheet" href="css/yozma-ish.css">
+<link rel="icon" type="image/png" href="favicon-32.png">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="canonical" href="https://ilimziyo.uz/yakuniy-yozma-ish.html">
+<meta property="og:site_name" content="Fizika va sun’iy intellekt">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ilimziyo.uz/yakuniy-yozma-ish.html">
+<meta property="og:title" content="Yakuniy yozma ish | FIZIKA va SUN’IY INTELLEKT">
+<meta property="og:description" content="Namunaviy variantda yozma ish yozish mashqi: savollar, avtomatik saqlash va natija namunasi.">
+<meta property="og:image" content="https://ilimziyo.uz/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="uz_UZ">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Yakuniy yozma ish | FIZIKA va SUN’IY INTELLEKT">
+<meta name="twitter:description" content="Namunaviy variantda yozma ish yozish mashqi: savollar, avtomatik saqlash va natija namunasi.">
+<meta name="twitter:image" content="https://ilimziyo.uz/assets/og-image.png">
+<meta name="i18n-page" content="yakuniy-yozma-ish">
+<link rel="stylesheet" href="css/i18n.css">
+<script src="js/i18n.js" defer></script>
+<script src="js/a11y.js" defer></script>
+<link rel="alternate" hreflang="uz" href="https://ilimziyo.uz/yakuniy-yozma-ish.html">
+<link rel="alternate" hreflang="ru" href="https://ilimziyo.uz/yakuniy-yozma-ish.html?lang=ru">
+<link rel="alternate" hreflang="en" href="https://ilimziyo.uz/yakuniy-yozma-ish.html?lang=en">
+<link rel="alternate" hreflang="x-default" href="https://ilimziyo.uz/yakuniy-yozma-ish.html">
+</head>
+<body>
+
+  <!-- Top Menu (index.html bosh sahifasidagi menyu bilan bir xil) -->
+  <header class="topmenu">
+    <div class="container topmenu-inner">
+      <a href="index.html" class="topmenu-brand">
+        <span class="topmenu-brand-mark"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 3v18M3 12h18"></path></svg></span>
+        <span data-i18n="brand.full">FIZIKA va SUN’IY INTELLEKT<small data-i18n="brand.tagline">Interaktiv web-simulyatsiyalar</small></span>
+      </a>
+      <nav class="topmenu-links" aria-label="Asosiy navigatsiya" id="topmenu-links" data-i18n-attr="aria-label:nav.mainNavigation">
+        <a href="index.html#darslik" data-i18n="nav.textbook">Darslik haqida</a>
+        <a href="index.html#maruzalar" data-i18n="nav.lectures">Ma’ruzalar</a>
+        <a href="index.html#laboratoriyalar" data-i18n="nav.labs">Laboratoriyalar</a>
+        <a href="mustaqil.html" data-i18n="nav.independent">Mustaqil ta’lim</a>
+        <a href="yakuniy-yozma-ish.html" data-i18n="exam.title">Yakuniy yozma ish</a>
+        <a href="index.html#astronomiya" data-i18n="nav.astronomy">Astronomiya</a>
+        <a href="index.html#simulyatorlar" data-i18n="nav.simulators">Simulyatorlar</a>
+        <a href="index.html#ai-lab" data-i18n="nav.aiLab">AI laboratoriya</a>
+        <a href="index.html#hemis" data-i18n="nav.hemis">HEMIS haqida</a>
+        <a href="glossariy.html" data-i18n="nav.glossary">Lug‘at</a>
+        <a href="si-vositalari.html" data-i18n="nav.aiTools">SI vositalari</a>
+        <a href="index.html#muallif" data-i18n="nav.author">Muallif</a>
+      </nav>
+      <button class="topmenu-toggle" type="button" id="topmenu-toggle" aria-label="Menyuni ochish" aria-expanded="false" data-i18n-attr="aria-label:nav.openMenu">☰</button>
+    </div>
+  </header>
+
+  <script>
+    (function () {
+      var btn = document.getElementById('topmenu-toggle');
+      var nav = document.getElementById('topmenu-links');
+      if (!btn || !nav) return;
+      btn.addEventListener('click', function () {
+        var open = nav.classList.toggle('open');
+        btn.setAttribute('aria-expanded', String(open));
+        btn.textContent = open ? '✕' : '☰';
+      });
+      Array.prototype.forEach.call(nav.querySelectorAll('a'), function (link) {
+        link.addEventListener('click', function () {
+          nav.classList.remove('open');
+          btn.setAttribute('aria-expanded', 'false');
+          btn.textContent = '☰';
+        });
+      });
+    })();
+  </script>
+
+  <main class="container yi-main">
+    <span class="badge badge-amber" data-i18n="exam.badge">Mashq rejimi · demo</span>
+    <h1 data-i18n="exam.title">Yakuniy yozma ish</h1>
+    <p data-i18n="exam.lead">Namunaviy variantni tanlang, har bir savolga yozma javob bering va ishni yakunlang.</p>
+    <ul class="yi-facts"><li data-i18n="exam.factCourse">60110700 — Fizika va astronomiya</li><li data-i18n="exam.factTerm">4-kurs, 7-semestr</li><li data-i18n="exam.factPoints">100 ballik tizim</li></ul>
+    <div class="glass-panel yi-note" style="margin: 24px 0;"><strong data-i18n="exam.noteTitle">Bu rasmiy imtihon emas</strong><p style="margin-top: 6px;" data-i18n="exam.noteText">Savollar darslikdan olingan namunalar. Javoblaringiz hech qayerga yuborilmaydi, faqat shu qurilmada saqlanadi va ball qo‘yilmaydi. Rasmiy topshirish va baholash HEMIS platformasida.</p></div>
+
+    <section id="yi-start">
+      <div class="glass-panel">
+        <h2 tabindex="-1" data-i18n="exam.rulesTitle">Yo‘riqnoma</h2>
+        <ol><li data-i18n="exam.rule1">Har bir savolga o‘z so‘zlaringiz bilan javob yozing. Formula, hisob va psevdokodni oddiy matnda yozish mumkin.</li><li data-i18n="exam.rule2">Javoblar yozish davomida o‘zi saqlanadi. Sahifa yopilib qolsa, qayta ochib davom eting.</li><li data-i18n="exam.rule3">Yakunlangandan keyin javoblarni o‘zgartirib bo‘lmaydi, lekin faylga saqlab olish mumkin.</li></ol>
+      </div>
+      <div class="glass-panel">
+        <p><label for="yi-group" data-i18n="exam.group">Guruh</label> <select id="yi-group"><option>01/23</option><option>02/23</option><option>03/23</option></select></p>
+        <h3 style="margin-top: 20px;" data-i18n="exam.chooseVariant">Variantni tanlang</h3>
+        <div id="yi-variants" class="yi-variants"></div>
+        <div class="yi-actions"><button type="button" class="btn btn-secondary" data-sample data-i18n="exam.seeSample">Natija namunasini ko‘rish</button></div>
+      </div>
+    </section>
+
+    <section id="yi-write" hidden>
+      <h2 id="yi-write-title" tabindex="-1"></h2>
+      <div class="glass-panel yi-status"><span id="yi-progress"></span><progress id="yi-bar" aria-labelledby="yi-progress"></progress><span id="yi-saved" role="status"></span></div>
+      <div id="yi-questions"></div>
+      <div class="yi-actions"><button type="button" class="btn btn-primary" id="yi-finish" data-i18n="exam.finish">Yozma ishni yakunlash</button><button type="button" class="btn btn-secondary" data-reset data-i18n="exam.reset">Bekor qilish va o‘chirish</button></div>
+    </section>
+
+    <section id="yi-done" hidden>
+      <h2 tabindex="-1" data-i18n="exam.doneTitle">Yozma ishingiz yakunlandi</h2>
+      <div class="glass-panel">
+        <p><span data-i18n="exam.doneNo">Ish raqami:</span> <strong id="yi-no"></strong></p>
+        <p><span data-i18n="exam.doneAt">Yakunlangan vaqt:</span> <span id="yi-at"></span></p>
+        <p style="margin-top: 10px;" data-i18n="exam.doneText">Mashq rejimida ball qo‘yilmaydi va javoblar o‘qituvchiga yuborilmaydi. Javoblaringizni tegishli ma’ruza bilan solishtiring yoki faylga saqlab, o‘qituvchingizga ko‘rsating.</p>
+        <div class="yi-actions"><button type="button" class="btn btn-primary" id="yi-download" data-i18n="exam.download">Javoblarni faylga saqlash</button><button type="button" class="btn btn-secondary" data-sample data-i18n="exam.seeSample">Natija namunasini ko‘rish</button><button type="button" class="btn btn-secondary" data-reset data-i18n="exam.again">Yangi urinish</button></div>
+      </div>
+      <div id="yi-answers"></div>
+    </section>
+
+    <section id="yi-sample" hidden>
+      <h2 tabindex="-1" data-i18n="exam.sampleTitle">Natija sahifasi namunasi</h2>
+      <div class="glass-panel yi-note"><p data-i18n="exam.sampleNote">Bu haqiqiy talabaning natijasi emas. Javoblar, ballar va mezonlar sahifa ko‘rinishini ko‘rsatish uchun qo‘lda tuzilgan. Ball taqsimoti hali tasdiqlanmagan.</p></div>
+      <div id="yi-sample-body"></div>
+      <p data-i18n="exam.appeal">Haqiqiy rejimda yakuniy ballni o‘qituvchi tasdiqlaydi, rasmiy baho esa HEMIS’da yuritiladi.</p>
+      <div class="yi-actions"><button type="button" class="btn btn-secondary" id="yi-sample-close" data-i18n="exam.back">Orqaga</button></div>
+    </section>
+
+    <dialog id="yi-dialog" class="yi-dialog" aria-labelledby="yi-dialog-title">
+      <form method="dialog">
+        <h2 id="yi-dialog-title" data-i18n="exam.dialogTitle">Yozma ishni yakunlaysizmi?</h2>
+        <p data-i18n="exam.dialogText">Yakunlangandan keyin javoblarni o‘zgartirib bo‘lmaydi.</p>
+        <p id="yi-empty" style="margin-top: 10px;"></p>
+        <div class="yi-actions"><button class="btn btn-secondary" value="back" data-i18n="exam.dialogBack">Yozishda davom etish</button><button class="btn btn-primary" value="ok" data-i18n="exam.finish">Yozma ishni yakunlash</button></div>
+      </form>
+    </dialog>
+  </main>
+
+  <script src="js/yozma-ish.js" defer></script>
+</body>
+</html>
