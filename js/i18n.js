@@ -38,7 +38,7 @@
     languages: ['uz', 'ru', 'en'],
     defaultLang: 'uz',
     storageKey: 'site_lang',
-    version: '2026.11.20-1',
+    version: '2027.01.01-1',
     siteUrl: 'https://ilimziyo.uz/',
     labels: {
       uz: { short: 'UZ', name: 'O‘zbekcha' },

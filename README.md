@@ -8,11 +8,15 @@ Tarkib: 15 ta ma’ruza, 15 ta laboratoriya, 15 ta mustaqil ta’lim mavzusi (ha
 
 Muhim: ILIMZIYO o‘quv materiali, baholash tizimi emas. Rasmiy topshiriqlar, joriy, oraliq va yakuniy nazorat hamda baholash HEMIS platformasida amalga oshiriladi. Saytda foydalanuvchi ro‘yxati, talaba kabineti, rasmiy baho yoki fayl yuborish yo‘q.
 
-Tekshiruv: node --check app.js; node --check js/mustaqil-public.js; node --test tests/public-site.test.cjs; python3 tests/check_local_links.py.
+Tekshiruv: node --check app.js; node --check js/mustaqil-public.js; node --test tests/public-site.test.cjs; node --test tests/yozma-ish.test.cjs; python3 tests/check_local_links.py.
 
 Sayt statik GitHub Pages asosida bepul ishlaydi, CNAME (ilimziyo.uz) o‘zgartirilmagan. Metodik namunalar yangi majburiy baholash mezonlari emas.
 
 Brauzerda avval 1440px va 390px ekranlar uchun bosh sahifa, simulyator, qidiruv va navigatsiya smoke-testdan o‘tgan. Barcha fizik modellarning ilmiy ekspertizasi va tashqi CDN resurslarini doimiy ishlashi alohida baholanishi lozim.
+
+## Yakuniy yozma ish (mashq rejimi)
+
+`yakuniy-yozma-ish.html` — namunaviy variantda yozma javob yozish mashqi. Savollar darslikning ochiq “Muammoli vaziyat” bloklaridan olingan. Javoblar faqat foydalanuvchi brauzerida saqlanadi, hech qayerga yuborilmaydi va ball qo‘yilmaydi; natija sahifasi qo‘lda tuzilgan namuna. Repozitoriy ochiq bo‘lgani uchun rasmiy savollar banki, rubrika va talaba ma’lumotlari bu yerga joylanmaydi. Kod: `js/yozma-ish.js`, `css/yozma-ish.css`.
 
 ## Ovozli o‘qish (YAF Voice)
 
